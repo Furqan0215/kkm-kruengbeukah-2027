@@ -84,10 +84,18 @@ body {
   color: #8ce03b;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  line-height: 1.02;
-  -webkit-text-stroke: 6px #ffffff;
+  line-height: 1.1;
+  -webkit-text-stroke: 3.5px #ffffff;
   paint-order: stroke fill;
-  text-shadow: 0 6px 14px rgba(8, 28, 24, 0.45);
+  text-shadow: 0 5px 12px rgba(8, 28, 24, 0.45);
+}
+
+@media (min-width: 640px) {
+  .sticker-text {
+    line-height: 1.08;
+    -webkit-text-stroke: 5px #ffffff;
+    text-shadow: 0 6px 14px rgba(8, 28, 24, 0.45);
+  }
 }
 
 .sticker-text-sm {

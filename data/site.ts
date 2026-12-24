@@ -35,8 +35,8 @@ export const siteConfig: SiteConfig = {
   },
 
   assets: {
-    logoUrl: "", // Contoh setelah upload: "/images/brand/logo-kkm.png"
-    heroBackgroundUrl: "", // Contoh setelah upload: "/images/brand/perbukitan.jpg"
+    logoUrl:"/images/brand/logo-kkm.png",
+    heroBackgroundUrl: "/images/brand/perbukitan.jpg",
     villageMapUrl: "", // Contoh setelah upload: "/images/brand/peta-krueng-beukah.png"
   },
 

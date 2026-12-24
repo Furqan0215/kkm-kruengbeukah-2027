@@ -93,20 +93,12 @@ export function DocumentFilterList({
             <FileText className="h-5 w-5" aria-hidden="true" />
           </div>
           <h3 className="font-display text-2xl tracking-wide text-emerald-deep uppercase">
-            Arsip Dokumen Belum Tersedia
+            Arsip Dokumen Segera Hadir
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-emerald-deep/85">
-            Dokumen publik seperti Proposal, Buku Saku, Rilis Pers, atau Laporan
-            dapat ditambahkan tim PDD pada file{" "}
-            <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-              data/documents.ts
-            </code>
-            . Simpan file PDF kecil (&lt; 10 MB) di{" "}
-            <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-              public/docs/
-            </code>
-            , atau tempel tautan <strong>Google Drive</strong> dengan akses
-            publik untuk file berukuran besar.
+            Dokumen publik seperti Proposal, Buku Saku, Rilis Pers, dan Laporan
+            sedang disiapkan serta akan segera tersedia untuk diakses atau
+            diunduh di halaman ini.
           </p>
           <p className="mt-3 font-note text-xl text-emerald-deep/75">
             Kategori dipilih: {selectedCategory}
@@ -118,11 +110,8 @@ export function DocumentFilterList({
             Belum Ada Dokumen Kategori {selectedCategory}
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-paper-surface/80">
-            Pilih kategori lain atau tambahkan dokumen baru pada{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              data/documents.ts
-            </code>
-            .
+            Belum ada dokumen pada kategori {selectedCategory} saat ini. Silakan
+            pilih filter kategori lainnya.
           </p>
         </div>
       ) : (

@@ -3,12 +3,22 @@
 import { useState } from "react";
 import { GraduationCap, Users } from "lucide-react";
 import { AssetSlot } from "@/components/ui/AssetSlot";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import type { TeamDivision, TeamMember } from "@/types/content";
 
 export interface TeamFilterGridProps {
   members: TeamMember[];
   divisions: readonly TeamDivision[];
+}
+
+const TEAM_PLACEHOLDER_SLOTS = Array.from({ length: 10 }, (_, index) =>
+  String(index + 1).padStart(2, "0")
+);
+
+function normalizeInstagramHandle(handle?: string): string | null {
+  const clean = handle?.trim().replace(/^@+/, "");
+  return clean ? clean : null;
 }
 
 export function TeamFilterGrid({ members, divisions }: TeamFilterGridProps) {
@@ -60,29 +70,75 @@ export function TeamFilterGrid({ members, divisions }: TeamFilterGridProps) {
         )}
       </div>
 
-      {/* Daftar ID Card atau Empty-State */}
-      {members.length === 0 ? (
-        <div className="blueprint-dashed mt-8 rounded-2xl bg-emerald-deep/40 p-8 text-center sm:p-10">
+      {/* Daftar ID Card (simetris 2x5 untuk 10 anggota di layar besar) atau Empty-State */}
+      {members.length === 0 && selectedDivision === "Semua" ? (
+        <div className="mt-8 space-y-5">
+          <ul
+            aria-label="Pratinjau 10 slot kartu anggota kelompok"
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-4"
+          >
+            {TEAM_PLACEHOLDER_SLOTS.map((slot) => (
+              <li
+                key={slot}
+                className="sticker-card relative flex h-full min-w-0 flex-col p-2.5 pt-3.5 sm:p-3.5 sm:pt-4"
+              >
+                {/* Aksen lubang ID card / lanyard */}
+                <span
+                  aria-hidden="true"
+                  className="mx-auto mb-2.5 h-1.5 w-9 rounded-full border border-emerald-deep/30 bg-emerald-dark/15 sm:mb-3 sm:h-2 sm:w-10"
+                />
+
+                <AssetSlot
+                  src=""
+                  alt={`Slot foto Anggota ${slot}`}
+                  label={`Anggota ${slot}`}
+                  placeholderTone="paper"
+                  className="aspect-square w-full rounded-xl border-2 border-emerald-deep/15"
+                />
+
+                <div className="mt-3 flex min-w-0 flex-1 flex-col">
+                  <span className="inline-flex self-start rounded-full border border-dashed border-emerald-deep/35 bg-emerald-deep/5 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-deep/75 uppercase">
+                    Slot {slot}
+                  </span>
+
+                  <h3 className="mt-2 font-display text-sm leading-snug tracking-wide text-emerald-deep uppercase sm:text-base">
+                    Anggota #{slot}
+                  </h3>
+
+                  <p className="mt-0.5 text-[11px] leading-snug font-medium text-emerald-deep/70 sm:text-xs">
+                    Nama • Jabatan / Divisi
+                  </p>
+
+                  <div className="mt-auto pt-3">
+                    <span className="inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-full border border-dashed border-emerald-deep/40 bg-emerald-deep/5 px-2 py-1.5 text-[11px] font-semibold text-emerald-deep/70 select-none sm:min-h-[40px] sm:text-xs">
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      <span className="truncate">@instagram</span>
+                    </span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="blueprint-dashed rounded-2xl bg-emerald-deep/40 px-5 py-4 text-center sm:px-6">
+            <p className="text-xs leading-relaxed text-paper-surface/80 sm:text-sm">
+              Susunan pengurus dan 10 anggota kelompok sedang disiapkan serta
+              akan segera ditampilkan di halaman ini.
+            </p>
+          </div>
+        </div>
+      ) : members.length === 0 ? (
+        <div className="blueprint-dashed mt-8 rounded-2xl bg-emerald-deep/40 p-8 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-lime-accent/45 bg-emerald-dark text-lime-accent">
             <Users className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl tracking-wide text-paper-surface uppercase">
-            Daftar Anggota Sedang Disiapkan
+          <h3 className="font-display text-xl tracking-wide text-paper-surface uppercase sm:text-2xl">
+            Daftar Divisi {selectedDivision} Segera Hadir
           </h3>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-paper-surface/80">
-            Data susunan pengurus dan anggota per divisi belum ditambahkan. Tim
-            PDD dapat mengisi daftar anggota pada file{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              data/team.ts
-            </code>{" "}
-            dan mengunggah foto rasio 1:1 ke{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              public/images/team/
-            </code>
-            .
-          </p>
-          <p className="mt-3 font-note text-xl text-lime-accent">
-            Filter divisi aktif: {selectedDivision}
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-paper-surface/80">
+            Susunan anggota untuk divisi {selectedDivision} sedang disiapkan.
+            Pilih filter <strong>Semua</strong> untuk melihat pratinjau 10 slot
+            kartu anggota.
           </p>
         </div>
       ) : filteredMembers.length === 0 ? (
@@ -91,60 +147,80 @@ export function TeamFilterGrid({ members, divisions }: TeamFilterGridProps) {
             Belum Ada Anggota di Divisi {selectedDivision}
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-paper-surface/80">
-            Pilih filter lain atau tambahkan anggota divisi {selectedDivision}{" "}
-            di{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              data/team.ts
-            </code>
-            .
+            Daftar anggota untuk divisi {selectedDivision} belum tersedia.
+            Silakan pilih filter divisi lainnya.
           </p>
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredMembers.map((member) => (
-            <li
-              key={member.id}
-              className="sticker-card relative flex flex-col p-4 pt-6"
-            >
-              {/* Aksen lubang ID card / lanyard */}
-              <span
-                aria-hidden="true"
-                className="mx-auto mb-3 h-2 w-12 rounded-full border border-emerald-deep/30 bg-emerald-dark/15"
-              />
+        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+          {filteredMembers.map((member) => {
+            const igUsername = normalizeInstagramHandle(member.instagramHandle);
 
-              <AssetSlot
-                src={member.photoUrl}
-                alt={`Foto ${member.name}`}
-                label="Foto Anggota"
-                hint="Rasio 1:1"
-                placeholderTone="paper"
-                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 260px"
-                className="aspect-square w-full rounded-xl border-2 border-emerald-deep/15"
-              />
+            return (
+              <li
+                key={member.id}
+                className="sticker-card relative flex h-full min-w-0 flex-col p-4 pt-5 lg:p-3 lg:pt-4"
+              >
+                {/* Aksen lubang ID card / lanyard */}
+                <span
+                  aria-hidden="true"
+                  className="mx-auto mb-3 h-2 w-10 rounded-full border border-emerald-deep/30 bg-emerald-dark/15"
+                />
 
-              <div className="mt-4 flex flex-1 flex-col">
-                <StickerBadge variant="emerald" className="self-start">
-                  {member.division}
-                </StickerBadge>
+                <AssetSlot
+                  src={member.photoUrl}
+                  alt={`Foto ${member.name}`}
+                  label="Foto Anggota"
+                  hint="Rasio 1:1"
+                  placeholderTone="paper"
+                  sizes="(max-width: 640px) 88vw, (max-width: 768px) 45vw, (max-width: 1024px) 30vw, 200px"
+                  className="aspect-square w-full rounded-xl border-2 border-emerald-deep/15"
+                />
 
-                <h3 className="mt-3 font-display text-xl leading-snug tracking-wide text-emerald-deep uppercase">
-                  {member.name}
-                </h3>
+                <div className="mt-3.5 flex min-w-0 flex-1 flex-col">
+                  <StickerBadge
+                    variant="emerald"
+                    className="self-start px-2.5 py-0.5 text-[10px]"
+                  >
+                    {member.division}
+                  </StickerBadge>
 
-                <p className="mt-1 text-sm font-bold text-emerald-deep/85">
-                  {member.role}
-                </p>
+                  <h3 className="mt-2.5 font-display text-lg leading-snug tracking-wide text-emerald-deep uppercase lg:text-base">
+                    {member.name}
+                  </h3>
 
-                <p className="mt-auto flex items-center gap-1.5 pt-3 text-xs font-medium text-emerald-deep/75">
-                  <GraduationCap
-                    className="h-3.5 w-3.5 shrink-0 text-emerald-deep"
-                    aria-hidden="true"
-                  />
-                  <span>{member.studyProgram}</span>
-                </p>
-              </div>
-            </li>
-          ))}
+                  <p className="mt-1 text-xs font-bold text-emerald-deep/85 sm:text-sm lg:text-xs">
+                    {member.role}
+                  </p>
+
+                  <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-emerald-deep/75">
+                    <GraduationCap
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-deep"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0 break-words">
+                      {member.studyProgram}
+                    </span>
+                  </p>
+
+                  {igUsername && (
+                    <div className="mt-auto pt-3">
+                      <a
+                        href={`https://instagram.com/${igUsername}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Instagram ${member.name} (@${igUsername})`}
+                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-emerald-deep/25 bg-emerald-deep/5 px-2.5 py-1.5 text-xs font-bold text-emerald-deep transition-colors hover:border-emerald-dark hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep"
+                      >
+                        <InstagramIcon className="h-3.5 w-3.5" />
+                        <span className="truncate">@{igUsername}</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

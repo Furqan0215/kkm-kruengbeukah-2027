@@ -12,12 +12,13 @@ export const teamDivisions: readonly TeamDivision[] = [
 ] as const;
 
 /**
- * Daftar anggota kelompok KKM Desa Krueng Beukah 2027.
+ * Daftar anggota kelompok KKM Desa Krueng Beukah 2027 (formasi 10 anggota).
  *
  * PANDUAN TIM PDD:
  * - Unggah foto rasio 1:1 ke `public/images/team/` (huruf kecil, tanpa spasi).
  * - Biarkan `photoUrl: ""` jika foto anggota belum tersedia.
- * - Pastikan `id` unik untuk setiap anggota ("m-01", "m-02", dst.).
+ * - Pastikan `id` unik untuk setiap anggota ("m-01" s.d. "m-10").
+ * - `instagramHandle` bersifat opsional (boleh "@username" atau "username").
  * - Pilihan `division` wajib persis salah satu dari:
  *   "BPH" | "Acara" | "Humas & PDD" | "Perlengkapan" | "Konsumsi"
  */
@@ -30,6 +31,7 @@ export const teamMembers: TeamMember[] = [
   //   division: "BPH",
   //   studyProgram: "Nama Program Studi",
   //   photoUrl: "/images/team/ketua.jpg",
+  //   instagramHandle: "@username_ketua",
   // },
   // {
   //   id: "m-02",
@@ -38,5 +40,6 @@ export const teamMembers: TeamMember[] = [
   //   division: "Humas & PDD",
   //   studyProgram: "Nama Program Studi",
   //   photoUrl: "",
+  //   instagramHandle: "username_pdd",
   // },
 ];

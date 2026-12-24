@@ -89,7 +89,7 @@ export function InstagramLightboxGrid({
 
   if (posts.length === 0) {
     return (
-      <div className="mt-8 space-y-5">
+      <div className="mx-auto mt-8 max-w-3xl space-y-5">
         {/* Tetap 3 kolom di semua ukuran layar agar nuansa puzzle feed 3x3 terjaga */}
         <div
           className="grid grid-cols-3 gap-2 sm:gap-3.5"
@@ -112,18 +112,11 @@ export function InstagramLightboxGrid({
 
         <div className="blueprint-dashed rounded-2xl bg-emerald-deep/45 p-5 text-center sm:p-6">
           <h3 className="font-display text-xl tracking-wide text-paper-surface uppercase sm:text-2xl">
-            Kurasi Feed 3×3 Sedang Disiapkan
+            Kurasi Feed 3×3 Segera Hadir
           </h3>
-          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-paper-surface/80 sm:text-sm">
-            Unggah foto potret rasio 4:5 (1080×1350 px) ke folder{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              public/images/ig/
-            </code>
-            , lalu daftarkan judul, caption, dan tautan unggahan pada{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              data/instagram.ts
-            </code>
-            .
+          <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-paper-surface/80 sm:text-sm">
+            Galeri dokumentasi pilihan sedang disiapkan. Ikuti akun resmi kami
+            untuk mendapatkan kabar kegiatan terbaru.
           </p>
         </div>
       </div>
@@ -133,7 +126,7 @@ export function InstagramLightboxGrid({
   return (
     <>
       <ul
-        className="mt-8 grid grid-cols-3 gap-2 sm:gap-3.5"
+        className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 sm:gap-3.5"
         aria-label={`Galeri kurasi Instagram ${instagramHandle}`}
       >
         {posts.map((post) => (

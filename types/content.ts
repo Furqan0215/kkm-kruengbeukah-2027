@@ -91,6 +91,8 @@ export interface TeamMember {
   division: TeamDivision;
   studyProgram: string;
   photoUrl: string;
+  /** Handle Instagram pribadi opsional (mis. "@username" atau "username") */
+  instagramHandle?: string;
 }
 
 export type ProkerCategory = "Utama" | "Pendukung" | "Sosial" | "Keagamaan";

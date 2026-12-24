@@ -47,7 +47,7 @@ export function VillageMapPins({
             src={mapUrl}
             alt={`Peta wilayah ${villageName}`}
             label="Peta Wilayah Desa"
-            hint="Rasio 4:3 • images/brand"
+            hint="Segera hadir"
             objectFit="contain"
             sizes="(max-width: 1024px) 100vw, 520px"
             className="aspect-[4/3] w-full rounded-xl"
@@ -152,7 +152,7 @@ export function VillageMapPins({
           </span>
           <div className="min-w-0">
             <p className="text-xs font-bold tracking-wider text-lime-accent uppercase">
-              Titik Lokasi Belum Ditambahkan
+              Titik Lokasi Segera Hadir
             </p>
             <p className="mt-1 text-xs leading-relaxed text-paper-surface/80 sm:text-sm">
               {mapNote}

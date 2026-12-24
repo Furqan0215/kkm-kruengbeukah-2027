@@ -102,11 +102,17 @@ body {
   font-family: var(--font-display);
   color: #8ce03b;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-  -webkit-text-stroke: 4px #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  -webkit-text-stroke: 2.5px #ffffff;
   paint-order: stroke fill;
   text-shadow: 0 4px 10px rgba(8, 28, 24, 0.42);
+}
+
+@media (min-width: 640px) {
+  .sticker-text-sm {
+    -webkit-text-stroke: 3px #ffffff;
+  }
 }
 
 .sticker-text-white {

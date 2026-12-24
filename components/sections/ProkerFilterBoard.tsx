@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, ClipboardList, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Calendar, ClipboardList, MapPin } from "lucide-react";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { StickerBadge, type StickerBadgeVariant } from "@/components/ui/StickerBadge";
 import type { ProkerCategory, ProkerItem, ProkerStatus } from "@/types/content";
@@ -115,16 +116,8 @@ export function ProkerFilterBoard({
               Program Kerja Sedang Dirancang
             </h3>
             <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-emerald-deep/85">
-              Rencana dan logbook kegiatan lapangan belum dipublikasikan. Tim
-              PDD dapat menambahkan daftar program kerja pada file{" "}
-              <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-                data/proker.ts
-              </code>{" "}
-              dan foto sampul ke{" "}
-              <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-                public/images/proker/
-              </code>
-              .
+              Rencana dan catatan kegiatan lapangan sedang disiapkan dan akan
+              segera dipublikasikan di halaman ini.
             </p>
             <p className="mt-3 font-note text-xl text-emerald-deep/75">
               Kategori dipilih: {selectedCategory}
@@ -137,11 +130,8 @@ export function ProkerFilterBoard({
             Belum Ada Program Kerja Kategori {selectedCategory}
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-paper-surface/80">
-            Pilih kategori lain atau tambahkan program kerja baru pada{" "}
-            <code className="rounded bg-emerald-dark px-1.5 py-0.5 font-mono text-xs font-semibold text-lime-accent">
-              data/proker.ts
-            </code>
-            .
+            Belum ada program kerja untuk kategori {selectedCategory} saat ini.
+            Silakan pilih filter kategori lainnya.
           </p>
         </div>
       ) : (
@@ -189,6 +179,14 @@ export function ProkerFilterBoard({
                   <span>{item.location}</span>
                 </p>
               </div>
+
+              <Link
+                href={`/proker/${item.slug}`}
+                className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-emerald-dark bg-lime-accent px-4 py-2 text-xs font-extrabold tracking-wide text-emerald-dark uppercase shadow-[3px_3px_0_0_#081c18] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-emerald-deep"
+              >
+                <span>Lihat Detail</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
             </li>
           ))}
         </ul>

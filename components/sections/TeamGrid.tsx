@@ -6,7 +6,24 @@ import { TeamFilterGrid } from "@/components/sections/TeamFilterGrid";
 import { siteConfig } from "@/data/site";
 import { teamDivisions, teamMembers } from "@/data/team";
 
+function splitAcademicTitle(fullName: string): {
+  displayName: string;
+  academicTitle: string | null;
+} {
+  const commaIndex = fullName.indexOf(",");
+  if (commaIndex === -1) {
+    return { displayName: fullName.trim(), academicTitle: null };
+  }
+
+  return {
+    displayName: fullName.slice(0, commaIndex).trim(),
+    academicTitle: fullName.slice(commaIndex + 1).trim() || null,
+  };
+}
+
 export function TeamGrid() {
+  const { displayName, academicTitle } = splitAcademicTitle(siteConfig.dpl.name);
+
   return (
     <section
       id="tim"
@@ -42,8 +59,15 @@ export function TeamGrid() {
 
           <div className="min-w-0 flex-1">
             <StickerBadge variant="amber">Pembimbing Lapangan</StickerBadge>
-            <h3 className="mt-3 font-display text-2xl tracking-wide text-paper-surface uppercase sm:text-3xl">
-              {siteConfig.dpl.name}
+            <h3 className="mt-3 text-paper-surface">
+              <span className="font-display text-2xl tracking-wide uppercase sm:text-3xl">
+                {displayName}
+              </span>
+              {academicTitle && (
+                <span className="font-sans text-lg font-bold tracking-normal text-paper-surface/95 normal-case sm:text-xl">
+                  , {academicTitle}
+                </span>
+              )}
             </h3>
             <p className="mt-1 text-sm font-semibold text-amber-flame sm:text-base">
               {siteConfig.dpl.role}

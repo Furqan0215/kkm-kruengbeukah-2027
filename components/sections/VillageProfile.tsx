@@ -109,18 +109,11 @@ export function VillageProfile() {
               {villageInfo.potentials.length === 0 ? (
                 <div className="mt-3 rounded-xl border-2 border-dashed border-emerald-deep/30 bg-white/80 p-4 text-sm text-emerald-deep/85">
                   <p className="font-semibold text-emerald-deep">
-                    Daftar potensi desa belum diisi.
+                    Informasi potensi desa sedang disiapkan.
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-emerald-deep/75 sm:text-sm">
-                    Tim PDD dapat menambahkan potensi resmi desa pada bagian{" "}
-                    <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-                      villageInfo.potentials
-                    </code>{" "}
-                    di{" "}
-                    <code className="rounded bg-emerald-deep/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-emerald-deep">
-                      data/site.ts
-                    </code>
-                    .
+                    Rangkuman potensi unggulan wilayah akan segera hadir pada
+                    bagian ini.
                   </p>
                 </div>
               ) : (
@@ -154,7 +147,7 @@ export function VillageProfile() {
                     Peta Wilayah Desa
                   </h3>
                   <p className="text-xs text-paper-surface/75">
-                    Peta taktis statis tanpa SDK pihak ketiga
+                    Peta interaktif wilayah desa
                   </p>
                 </div>
               </div>

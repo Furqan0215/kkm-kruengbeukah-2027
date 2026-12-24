@@ -3,7 +3,14 @@ import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { NavbarMobileMenu } from "@/components/layout/NavbarMobileMenu";
 import { siteConfig } from "@/data/site";
 
-export function Navbar() {
+export interface NavbarProps {
+  basePath?: "" | "/";
+}
+
+export function Navbar({ basePath = "" }: NavbarProps) {
+  const resolveHref = (href: string) =>
+    href.startsWith("#") ? `${basePath}${href}` : href;
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/15 bg-emerald-dark/80 backdrop-blur-md">
       <a
@@ -16,7 +23,7 @@ export function Navbar() {
       <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Identitas & Slot Logo */}
         <a
-          href="#beranda"
+          href={resolveHref("#beranda")}
           className="group flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-xl pr-2 focus-visible:ring-2 focus-visible:ring-lime-accent"
         >
           <AssetSlot
@@ -45,7 +52,7 @@ export function Navbar() {
           {siteConfig.navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={resolveHref(link.href)}
               className="inline-flex min-h-[40px] items-center rounded-lg px-3 py-2 text-xs font-bold tracking-wide text-paper-surface/90 uppercase transition-colors hover:bg-white/10 hover:text-lime-accent focus-visible:ring-2 focus-visible:ring-lime-accent"
             >
               {link.label}
@@ -71,6 +78,7 @@ export function Navbar() {
           navLinks={siteConfig.navLinks}
           instagramHandle={siteConfig.instagramHandle}
           instagramUrl={siteConfig.instagramUrl}
+          basePath={basePath}
         />
       </div>
     </header>

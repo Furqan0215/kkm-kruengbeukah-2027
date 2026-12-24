@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = {
   instagramUrl: "https://instagram.com/kkm_kruengbeukah27",
 
   dpl: {
-    name: "Chalis As'ari, S.pd.I., M.pd",
+    name: "Chalis As'ari, S.Pd.I., M.Pd.",
     role: "Dosen Pembimbing Lapangan (DPL)",
     photoUrl: "", // Contoh setelah upload: "/images/team/dpl.jpg"
   },
@@ -49,7 +49,7 @@ export const siteConfig: SiteConfig = {
       // "Kegiatan keagamaan & pendidikan meunasah",
     ],
     mapNote:
-      "Titik lokasi strategis desa dapat ditambahkan pada daftar `mapPins` di `data/site.ts` setelah peta wilayah diunggah.",
+      "Penanda titik lokasi strategis desa akan ditampilkan di sini segera setelah peta wilayah tersedia.",
   },
 
   mapPins: [

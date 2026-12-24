@@ -5,7 +5,14 @@ import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { siteConfig } from "@/data/site";
 
-export function Footer() {
+export interface FooterProps {
+  basePath?: "" | "/";
+}
+
+export function Footer({ basePath = "" }: FooterProps) {
+  const resolveHref = (href: string) =>
+    href.startsWith("#") ? `${basePath}${href}` : href;
+
   return (
     <footer className="bg-blueprint-grid-dark relative w-full overflow-x-clip border-t-2 border-white/15 text-paper-surface">
       <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -75,7 +82,7 @@ export function Footer() {
               {siteConfig.navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     className="inline-flex min-h-[40px] items-center gap-2 rounded-lg text-sm font-medium text-paper-surface/85 transition-colors hover:text-lime-accent focus-visible:ring-2 focus-visible:ring-lime-accent"
                   >
                     <span

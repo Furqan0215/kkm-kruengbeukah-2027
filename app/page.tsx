@@ -1,6 +1,9 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroCollage } from "@/components/sections/HeroCollage";
+import { ProkerBoard } from "@/components/sections/ProkerBoard";
+import { TeamGrid } from "@/components/sections/TeamGrid";
+import { VillageProfile } from "@/components/sections/VillageProfile";
 
 export default function HomePage() {
   return (
@@ -9,8 +12,10 @@ export default function HomePage() {
 
       <main id="konten-utama" className="flex-1">
         <HeroCollage />
+        <VillageProfile />
+        <TeamGrid />
+        <ProkerBoard />
 
-        {/* Penanda posisi section Fase 3: #profil (VillageProfile), #tim (TeamGrid), #proker (ProkerBoard) */}
         {/* Penanda posisi section Fase 4: #galeri (InstagramCuratedGrid), #dokumen (DocumentArchive), #aspirasi (AspirationForm) */}
       </main>
 

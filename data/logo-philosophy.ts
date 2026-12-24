@@ -14,13 +14,37 @@ export const logoPhilosophy: LogoPhilosophyConfig = {
   emptyNote:
     "Uraian resmi setiap elemen logo sedang disiapkan oleh tim PDD pada file data/logo-philosophy.ts.",
   items: [
-    // Contoh item (hapus tanda // jika narasi filosofi logo resmi sudah siap):
-    // {
-    //   id: "logo-obor",
-    //   symbol: "Obor",
-    //   title: "Semangat Ilmu & Pengabdian",
-    //   meaning: "Melambangkan cahaya ilmu pengetahuan yang dibawa mahasiswa untuk masyarakat.",
-    //   accent: "amber",
-    // },
+    {
+      id: "logo-keseluruhan",
+      symbol: "Keseluruhan Logo",
+      title: "Pengabdian & Kemajuan Berkelanjutan",
+      meaning:
+        "Melambangkan pengabdian yang membumi, bersinergi dengan warga, dan menyalakan semangat kemajuan berkelanjutan bagi desa.",
+      accent: "white",
+    },
+    {
+      id: "logo-api-oranye",
+      symbol: "Api Oranye",
+      title: "Semangat & Cahaya Ilmu",
+      meaning:
+        "Melambangkan semangat membara, cahaya ilmu, serta kehangatan pengabdian mahasiswa saat membaur bersama warga.",
+      accent: "amber",
+    },
+    {
+      id: "logo-lengkung-kuning",
+      symbol: "Lengkung Kuning",
+      title: "Sinergi Kampus & Masyarakat",
+      meaning:
+        "Melambangkan wadah sinergi antara kampus dan masyarakat, memadukan ilmu akademik dengan kearifan lokal demi harapan kemajuan gampong.",
+      accent: "lime",
+    },
+    {
+      id: "logo-lekukan-hijau",
+      symbol: "Lekukan Hijau",
+      title: "Pertumbuhan & Dampak Lestari",
+      meaning:
+        "Melambangkan aliran kehidupan, pertumbuhan, dan keberlanjutan program kerja yang memberi dampak lestari bagi Desa Krueng Beukah.",
+      accent: "emerald",
+    },
   ],
 };

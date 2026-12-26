@@ -5,8 +5,12 @@ import { VillageMapPins } from "@/components/sections/VillageMapPins";
 import { siteConfig } from "@/data/site";
 
 export function VillageProfile() {
-  const { villageInfo, assets, mapPins, googleMapsUrl } = siteConfig;
+  const { villageInfo, assets, mapPins, googleMapsUrl, googleMapsEmbedUrl } =
+    siteConfig;
   const trimmedMapsUrl = googleMapsUrl?.trim() ?? "";
+  const trimmedEmbedUrl = googleMapsEmbedUrl?.trim() ?? "";
+  const hasInteractivePins = mapPins.length > 0;
+  const isInteractive = Boolean(trimmedEmbedUrl) || hasInteractivePins;
 
   return (
     <section
@@ -138,27 +142,35 @@ export function VillageProfile() {
 
           {/* Kolom Kanan — Peta Wilayah & Hotspot Interaktif */}
           <div className="sticker-card-emerald p-5 sm:p-6 lg:col-span-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+            <div className="mb-4 flex items-start justify-between gap-2.5">
+              <div className="flex min-w-0 flex-1 items-start gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-lime-accent/40 bg-lime-accent/15 text-lime-accent">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div>
-                  <h3 className="font-display text-xl tracking-wide text-paper-surface uppercase">
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg leading-tight tracking-wide text-paper-surface uppercase sm:text-xl">
                     Peta Wilayah Desa
                   </h3>
-                  <p className="text-xs text-paper-surface/75">
-                    Peta interaktif wilayah desa
+                  <p className="mt-0.5 text-xs leading-snug text-paper-surface/75">
+                    {trimmedEmbedUrl
+                      ? `Peta satelit interaktif wilayah ${siteConfig.village}`
+                      : hasInteractivePins
+                        ? "Peta interaktif wilayah desa"
+                        : `Gambaran wilayah & batas ${siteConfig.village}`}
                   </p>
                 </div>
               </div>
-              <StickerBadge variant="dark" className="text-[11px]">
-                Interaktif
+              <StickerBadge
+                variant="dark"
+                className="shrink-0 whitespace-nowrap text-[11px]"
+              >
+                {isInteractive ? "Interaktif" : "Peta Desa"}
               </StickerBadge>
             </div>
 
             <VillageMapPins
               mapUrl={assets.villageMapUrl}
+              googleMapsEmbedUrl={trimmedEmbedUrl}
               villageName={siteConfig.village}
               pins={mapPins}
               mapNote={villageInfo.mapNote}

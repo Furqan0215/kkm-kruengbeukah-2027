@@ -28,7 +28,10 @@ export const siteConfig: SiteConfig = {
   instagramHandle: "@kkm_kruengbeukah27",
   instagramUrl: "https://www.instagram.com/kkm_kruengbeukah27/",
   // Contoh setelah koordinat resmi tersedia: "https://maps.app.goo.gl/..."
-  googleMapsUrl: "",
+  googleMapsUrl: "https://maps.app.goo.gl/3DotdKe8BTR7U9b19",
+  // Embed Google Maps satelit interaktif gratis (tanpa API key)
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7554.007429875002!2d96.7884131402735!3d5.165495029247409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3047664b401c33c3%3A0xc546ed855a1af748!2sKrueng%20Beukah%2C%20Kec.%20Peusangan%20Sel.%2C%20Kabupaten%20Bireuen%2C%20Aceh!5e1!3m2!1sid!2sid!4v1798312371726!5m2!1sid!2sid",
 
   schedule: {
     briefingDate: "2026-12-31", // Perbekalan KKM — 31 Desember 2026
@@ -59,7 +62,7 @@ export const siteConfig: SiteConfig = {
       // "Kegiatan keagamaan & pendidikan meunasah",
     ],
     mapNote:
-      "Penanda titik lokasi strategis desa akan ditampilkan di sini segera setelah peta wilayah tersedia.",
+      "Geser dan perbesar peta untuk melihat wilayah Desa Krueng Beukah, atau buka Google Maps untuk rute navigasi langsung.",
   },
 
   mapPins: [

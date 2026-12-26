@@ -51,7 +51,7 @@ export function ScrollToTopButton() {
       title="Kembali ke atas"
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
-      className={`fixed right-4 bottom-4 z-40 inline-flex h-12 w-12 min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-lime-accent text-emerald-dark shadow-[4px_4px_0_0_#081c18] transition-[opacity,transform] duration-200 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-lime-accent motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
+      className={`fixed right-3 bottom-3 z-40 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-emerald-dark text-lime-accent shadow-[3px_3px_0_0_#081c18] transition-[opacity,transform,background-color,border-color] duration-200 hover:border-lime-accent hover:bg-emerald-deep focus-visible:ring-2 focus-visible:ring-lime-accent motion-reduce:transition-none sm:right-6 sm:bottom-6 sm:h-12 sm:w-12 sm:shadow-[4px_4px_0_0_#081c18] ${
         isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"

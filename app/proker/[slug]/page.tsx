@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ProkerGalleryLightbox } from "@/components/sections/ProkerGalleryLightbox";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { StickerBadge, type StickerBadgeVariant } from "@/components/ui/StickerBadge";
@@ -64,14 +65,36 @@ export async function generateMetadata({
     };
   }
 
+  const ogImage =
+    item.coverUrl.trim() ||
+    siteConfig.assets.heroBackgroundUrl.trim() ||
+    siteConfig.assets.logoUrl.trim();
+  const fullTitle = `${item.title} | ${siteConfig.programName} ${siteConfig.year}`;
+
   return {
     title: item.title,
     description: item.summary,
     openGraph: {
       type: "article",
       locale: "id_ID",
-      title: `${item.title} | ${siteConfig.programName} ${siteConfig.year}`,
+      title: fullTitle,
       description: item.summary,
+      ...(ogImage
+        ? {
+            images: [
+              {
+                url: ogImage,
+                alt: item.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: item.summary,
+      ...(ogImage ? { images: [ogImage] } : {}),
     },
   };
 }
@@ -235,22 +258,11 @@ export default async function ProkerDetailPage({
                 <h2 className="font-display text-2xl tracking-wide text-lime-accent uppercase">
                   Dokumentasi Kegiatan
                 </h2>
-                <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {galleryUrls.map((url, index) => (
-                    <li
-                      key={`${item.slug}-gal-${index}`}
-                      className="overflow-hidden rounded-2xl border-2 border-white bg-emerald-dark p-1.5 shadow-[4px_4px_0_0_#081c18]"
-                    >
-                      <AssetSlot
-                        src={url}
-                        alt={`Dokumentasi ${index + 1} ${item.title}`}
-                        label={`Dokumentasi ${index + 1}`}
-                        sizes="(max-width: 640px) 92vw, 400px"
-                        className="aspect-[4/3] w-full rounded-xl"
-                      />
-                    </li>
-                  ))}
-                </ul>
+                <ProkerGalleryLightbox
+                  slug={item.slug}
+                  title={item.title}
+                  galleryUrls={galleryUrls}
+                />
               </section>
             )}
           </article>

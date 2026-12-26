@@ -1,4 +1,5 @@
 import { GraduationCap, MapPin, UserRound } from "lucide-react";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
@@ -134,6 +135,8 @@ export function Footer({ basePath = "" }: FooterProps) {
           </p>
         </div>
       </div>
+
+      <ScrollToTopButton />
     </footer>
   );
 }

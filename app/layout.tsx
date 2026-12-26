@@ -22,7 +22,39 @@ const caveat = Caveat({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+function resolveSiteUrl(): string | null {
+  const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicitUrl) {
+    return explicitUrl.replace(/\/+$/, "");
+  }
+
+  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (productionHost) {
+    return `https://${productionHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  const previewHost = process.env.VERCEL_URL?.trim();
+  if (previewHost) {
+    return `https://${previewHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  return null;
+}
+
+function resolveMetadataBase(): URL | undefined {
+  const siteUrl = resolveSiteUrl();
+  if (!siteUrl) return undefined;
+  try {
+    return new URL(siteUrl);
+  } catch {
+    return undefined;
+  }
+}
+
+const metadataBase = resolveMetadataBase();
+const logoUrl = siteConfig.assets.logoUrl.trim();
+const defaultOgImage = siteConfig.assets.heroBackgroundUrl.trim() || logoUrl;
+const siteTitle = `${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`;
 
 export const viewport: Viewport = {
   themeColor: "#0B3B32",
@@ -31,12 +63,21 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  ...(metadataBase ? { metadataBase } : {}),
   title: {
-    default: `${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`,
+    default: siteTitle,
     template: `%s | ${siteConfig.programName} ${siteConfig.year}`,
   },
   description: siteConfig.description,
+  ...(logoUrl
+    ? {
+        icons: {
+          icon: logoUrl,
+          shortcut: logoUrl,
+          apple: logoUrl,
+        },
+      }
+    : {}),
   keywords: [
     "KKM Desa Krueng Beukah",
     "KKM 2027",
@@ -57,13 +98,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: `${siteConfig.programName} ${siteConfig.year}`,
-    title: `${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`,
+    title: siteTitle,
     description: siteConfig.description,
+    ...(defaultOgImage
+      ? {
+          images: [
+            {
+              url: defaultOgImage,
+              alt: siteTitle,
+            },
+          ],
+        }
+      : {}),
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`,
+    title: siteTitle,
     description: siteConfig.description,
+    ...(defaultOgImage ? { images: [defaultOgImage] } : {}),
   },
 };
 

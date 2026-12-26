@@ -1,6 +1,10 @@
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { NavbarMobileMenu } from "@/components/layout/NavbarMobileMenu";
+import {
+  NavbarDesktopNav,
+  ScrollProgressBar,
+} from "@/components/layout/NavbarScrollControls";
 import { siteConfig } from "@/data/site";
 
 export interface NavbarProps {
@@ -45,20 +49,7 @@ export function Navbar({ basePath = "" }: NavbarProps) {
         </a>
 
         {/* Navigasi Desktop */}
-        <nav
-          aria-label="Navigasi utama"
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {siteConfig.navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={resolveHref(link.href)}
-              className="inline-flex min-h-[40px] items-center rounded-lg px-3 py-2 text-xs font-bold tracking-wide text-paper-surface/90 uppercase transition-colors hover:bg-white/10 hover:text-lime-accent focus-visible:ring-2 focus-visible:ring-lime-accent"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <NavbarDesktopNav navLinks={siteConfig.navLinks} basePath={basePath} />
 
         {/* CTA Instagram Desktop */}
         <div className="hidden shrink-0 items-center lg:flex">
@@ -81,6 +72,8 @@ export function Navbar({ basePath = "" }: NavbarProps) {
           basePath={basePath}
         />
       </div>
+
+      <ScrollProgressBar />
     </header>
   );
 }

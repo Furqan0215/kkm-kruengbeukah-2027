@@ -45,13 +45,17 @@ export function VillageMapPins({
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-emerald-dark p-1.5 shadow-[4px_4px_0_0_#081c18]">
+      <div
+        className={`relative overflow-hidden border-2 border-white bg-emerald-dark shadow-[4px_4px_0_0_#081c18] ${
+          trimmedEmbedUrl ? "rounded-xl" : "rounded-2xl p-1.5"
+        }`}
+      >
         {trimmedEmbedUrl ? (
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-emerald-dark">
+          <div className="relative aspect-[4/3] min-h-[250px] w-full overflow-hidden rounded-xl sm:min-h-0">
             <iframe
               src={trimmedEmbedUrl}
               title={`Peta Satelit Interaktif ${villageName}`}
-              className="h-full w-full border-0"
+              className="absolute inset-0 block h-full w-full border-0 outline-none"
               loading="lazy"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"

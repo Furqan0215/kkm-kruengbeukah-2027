@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Calendar,
   ChevronLeft,
@@ -299,13 +300,16 @@ export function InstagramLightboxGrid({
       </ul>
 
       {/* Modal Lightbox */}
-      {activePost && activeIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={titleId}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-        >
+      {activePost &&
+        activeIndex !== null &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
           <div
             aria-hidden="true"
             onClick={closeLightbox}
@@ -422,8 +426,9 @@ export function InstagramLightboxGrid({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

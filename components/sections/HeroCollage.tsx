@@ -8,6 +8,7 @@ import { siteConfig } from "@/data/site";
 
 export function HeroCollage() {
   const hasHeroBackground = siteConfig.assets.heroBackgroundUrl.trim() !== "";
+  const hasLogo = siteConfig.assets.logoUrl.trim() !== "";
 
   return (
     <section
@@ -200,7 +201,7 @@ export function HeroCollage() {
             </svg>
 
             {/* Emblem Logo Utama */}
-            <div className="animate-float-subtle relative z-10 mx-auto w-[78%] max-w-[300px] -rotate-2 rounded-3xl border-[3px] border-white bg-emerald-dark p-3.5 shadow-[8px_8px_0_0_#8ce03b] sm:p-4">
+            <div className="animate-float-subtle relative z-10 mx-auto w-[84%] max-w-[330px] -rotate-2 rounded-3xl border-[3px] border-white bg-emerald-dark p-2.5 shadow-[8px_8px_0_0_#8ce03b] sm:p-3">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-3.5 -left-3.5 z-20 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-amber-flame text-emerald-dark shadow-[3px_3px_0_0_#081c18]"
@@ -213,14 +214,15 @@ export function HeroCollage() {
                 alt={`Emblem resmi ${siteConfig.programName}`}
                 label="Logo Resmi KKM"
                 hint="PNG/WebP • images/brand"
-                sizes="(max-width: 640px) 70vw, 280px"
+                sizes="(max-width: 640px) 78vw, 310px"
                 objectFit="contain"
                 preload
                 fetchPriority="high"
                 className="aspect-square w-full rounded-2xl"
+                imageClassName={hasLogo ? "scale-[1.14]" : ""}
               />
 
-              <div className="mt-3 flex items-center justify-between gap-2 px-1">
+              <div className="mt-2.5 flex items-center justify-between gap-2 px-1.5">
                 <span className="truncate font-display text-sm tracking-wide text-paper-surface uppercase">
                   {siteConfig.village}
                 </span>

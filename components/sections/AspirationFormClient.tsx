@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Info, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, Loader2, Send } from "lucide-react";
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
+const MESSAGE_MAX_LENGTH = 1000;
 
 type SubmitState =
   | { type: "idle" }
@@ -20,6 +21,7 @@ export function AspirationFormClient({
   programName,
 }: AspirationFormClientProps) {
   const [status, setStatus] = useState<SubmitState>({ type: "idle" });
+  const [messageLength, setMessageLength] = useState(0);
   const isConfigured = WEB3FORMS_KEY.length > 0;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -93,6 +95,7 @@ export function AspirationFormClient({
       }
 
       form.reset();
+      setMessageLength(0);
       setStatus({
         type: "success",
         message:
@@ -222,16 +225,30 @@ export function AspirationFormClient({
       </div>
 
       <div className="mt-4">
-        <label
-          htmlFor="aspirasi-pesan"
-          className="block text-xs font-extrabold tracking-wider text-emerald-deep uppercase"
-        >
-          Pesan / Aspirasi <span className="text-amber-600">*</span>
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="aspirasi-pesan"
+            className="block text-xs font-extrabold tracking-wider text-emerald-deep uppercase"
+          >
+            Pesan / Aspirasi <span className="text-amber-600">*</span>
+          </label>
+          <span
+            aria-live="polite"
+            className={`text-xs font-semibold tabular-nums ${
+              messageLength >= MESSAGE_MAX_LENGTH
+                ? "text-amber-700"
+                : "text-emerald-deep/70"
+            }`}
+          >
+            {messageLength} / {MESSAGE_MAX_LENGTH}
+          </span>
+        </div>
         <textarea
           id="aspirasi-pesan"
           name="message"
           rows={4}
+          maxLength={MESSAGE_MAX_LENGTH}
+          onChange={(event) => setMessageLength(event.currentTarget.value.length)}
           required
           placeholder="Tuliskan saran, harapan, atau pesan Anda untuk tim KKM..."
           className="mt-1.5 w-full rounded-xl border-2 border-emerald-deep/25 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-emerald-dark placeholder:text-emerald-deep/45 focus:border-emerald-deep focus-visible:ring-2 focus-visible:ring-lime-accent"
@@ -249,7 +266,14 @@ export function AspirationFormClient({
           disabled={status.type === "submitting"}
           className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-emerald-dark bg-lime-accent px-6 py-2.5 text-xs font-extrabold tracking-wider text-emerald-dark uppercase shadow-[4px_4px_0_0_#081c18] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-emerald-deep disabled:cursor-not-allowed disabled:opacity-70"
         >
-          <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {status.type === "submitting" ? (
+            <Loader2
+              className="h-4 w-4 shrink-0 animate-spin"
+              aria-hidden="true"
+            />
+          ) : (
+            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
           <span>
             {status.type === "submitting" ? "Mengirim..." : "Kirim Aspirasi"}
           </span>

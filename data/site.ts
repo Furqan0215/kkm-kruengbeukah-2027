@@ -26,7 +26,17 @@ export const siteConfig: SiteConfig = {
   description:
     "Portal portofolio resmi KKM Desa Krueng Beukah — Universitas Almuslim (Umuslim) Angkatan XXX Tahun 2027 di Kec. Peusangan Selatan, Kab. Bireuen, Provinsi Aceh.",
   instagramHandle: "@kkm_kruengbeukah27",
-  instagramUrl: "https://instagram.com/kkm_kruengbeukah27",
+  instagramUrl: "https://www.instagram.com/kkm_kruengbeukah27/",
+  // Contoh setelah koordinat resmi tersedia: "https://maps.app.goo.gl/..."
+  googleMapsUrl: "",
+
+  schedule: {
+    briefingDate: "2026-12-31", // Perbekalan KKM — 31 Desember 2026
+    startDate: "2027-01-04", // Mulai KKM / Hari ke-1 — 4 Januari 2027
+    // Hari ke-22 inklusif (25 Jan 2027). Ubah ke "2027-01-26" jika penarikan dilakukan keesokan pagi.
+    endDate: "2027-01-25",
+    totalDays: 22,
+  },
 
   dpl: {
     name: "Chalis As'ari, S.Pd.I., M.Pd.",

@@ -36,6 +36,17 @@ export interface VillageInfo {
   mapNote: string;
 }
 
+export interface KkmSchedule {
+  /** Tanggal pembekalan / perbekalan KKM ("YYYY-MM-DD") */
+  briefingDate: string;
+  /** Tanggal mulai KKM / Hari ke-1 ("YYYY-MM-DD") */
+  startDate: string;
+  /** Tanggal berakhir KKM inklusif ("YYYY-MM-DD") */
+  endDate: string;
+  /** Total hari pelaksanaan KKM */
+  totalDays: number;
+}
+
 export interface SiteConfig {
   programName: string;
   shortTitle: string;
@@ -53,6 +64,9 @@ export interface SiteConfig {
   description: string;
   instagramHandle: string;
   instagramUrl: string;
+  /** Tautan Google Maps biasa opsional (tanpa SDK berbayar). Kosongkan "" jika belum tersedia. */
+  googleMapsUrl?: string;
+  schedule: KkmSchedule;
   dpl: DplProfile;
   assets: SiteAssets;
   villageInfo: VillageInfo;

@@ -27,21 +27,42 @@ export function ProkerFilterBoard({
   const [selectedCategory, setSelectedCategory] = useState<
     "Semua" | ProkerCategory
   >("Semua");
+  const [selectedStatus, setSelectedStatus] = useState<"Semua" | ProkerStatus>(
+    "Semua"
+  );
 
   const filterOptions: readonly ("Semua" | ProkerCategory)[] = [
     "Semua",
     ...categories,
   ];
+  const statusOptions: readonly ("Semua" | ProkerStatus)[] = [
+    "Semua",
+    ...statuses,
+  ];
 
-  const filteredItems =
-    selectedCategory === "Semua"
-      ? items
-      : items.filter((item) => item.category === selectedCategory);
+  const filteredItems = items.filter((item) => {
+    const matchCategory =
+      selectedCategory === "Semua" || item.category === selectedCategory;
+    const matchStatus =
+      selectedStatus === "Semua" || item.status === selectedStatus;
+    return matchCategory && matchStatus;
+  });
+
+  const visibleStatuses =
+    selectedStatus === "Semua" ? statuses : [selectedStatus];
+
+  const hasActiveFilter =
+    selectedCategory !== "Semua" || selectedStatus !== "Semua";
+
+  const resetFilters = () => {
+    setSelectedCategory("Semua");
+    setSelectedStatus("Semua");
+  };
 
   return (
     <div className="mt-8">
-      {/* Bar Filter Kategori & Legenda Status */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Bar Filter Kategori & Filter Status */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div
           role="group"
           aria-label="Filter program kerja berdasarkan kategori"
@@ -67,27 +88,57 @@ export function ProkerFilterBoard({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold tracking-wider text-paper-surface/75 uppercase">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center lg:justify-end">
+          <span className="shrink-0 text-[11px] font-bold tracking-wider text-paper-surface/75 uppercase">
             Status:
           </span>
-          {statuses.map((status) => (
-            <StickerBadge
-              key={status}
-              variant={statusBadgeVariant[status]}
-              className="px-2.5 py-0.5 text-[10px]"
-            >
-              {status}
-            </StickerBadge>
-          ))}
+          <div
+            role="group"
+            aria-label="Filter program kerja berdasarkan status"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {statusOptions.map((status) => {
+              const isActive = selectedStatus === status;
+              const activeClass =
+                status === "Berjalan"
+                  ? "border-white bg-amber-flame text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
+                  : status === "Perencanaan"
+                    ? "border-emerald-dark bg-paper-surface text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
+                    : "border-white bg-lime-accent text-emerald-dark shadow-[2px_2px_0_0_#081c18]";
+
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() =>
+                    setSelectedStatus((prev) =>
+                      status !== "Semua" && prev === status ? "Semua" : status
+                    )
+                  }
+                  aria-pressed={isActive}
+                  className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border-2 px-3 py-1 text-[11px] font-extrabold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-lime-accent ${
+                    isActive
+                      ? activeClass
+                      : "border-white/25 bg-emerald-dark/70 text-paper-surface/85 hover:border-lime-accent hover:text-lime-accent"
+                  }`}
+                >
+                  {status === "Semua" ? "Semua Status" : status}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Daftar Field Notes / Kanban atau Empty-State */}
       {items.length === 0 ? (
         <div className="mt-8 space-y-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {statuses.map((status) => (
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              visibleStatuses.length > 1 ? "md:grid-cols-3" : ""
+            }`}
+          >
+            {visibleStatuses.map((status) => (
               <div
                 key={status}
                 className="blueprint-dashed rounded-2xl bg-emerald-dark/50 p-4"
@@ -120,19 +171,34 @@ export function ProkerFilterBoard({
               segera dipublikasikan di halaman ini.
             </p>
             <p className="mt-3 font-note text-xl text-emerald-deep/75">
-              Kategori dipilih: {selectedCategory}
+              Kategori: {selectedCategory} • Status:{" "}
+              {selectedStatus === "Semua" ? "Semua Status" : selectedStatus}
             </p>
           </div>
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="blueprint-dashed mt-8 rounded-2xl bg-emerald-dark/50 p-8 text-center">
           <h3 className="font-display text-xl tracking-wide text-paper-surface uppercase">
-            Belum Ada Program Kerja Kategori {selectedCategory}
+            Belum Ada Program Kerja yang Cocok
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-paper-surface/80">
-            Belum ada program kerja untuk kategori {selectedCategory} saat ini.
-            Silakan pilih filter kategori lainnya.
+            Tidak ditemukan program kerja untuk kategori{" "}
+            <strong className="text-lime-accent">{selectedCategory}</strong>{" "}
+            dengan status{" "}
+            <strong className="text-lime-accent">
+              {selectedStatus === "Semua" ? "Semua Status" : selectedStatus}
+            </strong>
+            .
           </p>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-lime-accent px-5 py-2 text-xs font-extrabold tracking-wide text-emerald-dark uppercase shadow-[3px_3px_0_0_#081c18] transition-colors hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-lime-accent"
+            >
+              Reset Filter
+            </button>
+          )}
         </div>
       ) : (
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

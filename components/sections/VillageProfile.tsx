@@ -1,11 +1,12 @@
-import { CheckCircle2, MapPin, Sprout } from "lucide-react";
+import { CheckCircle2, ExternalLink, MapPin, Sprout } from "lucide-react";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { VillageMapPins } from "@/components/sections/VillageMapPins";
 import { siteConfig } from "@/data/site";
 
 export function VillageProfile() {
-  const { villageInfo, assets, mapPins } = siteConfig;
+  const { villageInfo, assets, mapPins, googleMapsUrl } = siteConfig;
+  const trimmedMapsUrl = googleMapsUrl?.trim() ?? "";
 
   return (
     <section
@@ -162,6 +163,19 @@ export function VillageProfile() {
               pins={mapPins}
               mapNote={villageInfo.mapNote}
             />
+
+            {trimmedMapsUrl && (
+              <a
+                href={trimmedMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-white bg-lime-accent px-5 py-2.5 text-xs font-extrabold tracking-wide text-emerald-dark uppercase shadow-[3px_3px_0_0_#0b3b32] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-lime-accent"
+              >
+                <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Buka di Google Maps</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </div>

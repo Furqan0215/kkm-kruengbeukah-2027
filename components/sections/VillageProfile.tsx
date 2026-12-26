@@ -7,6 +7,7 @@ import { siteConfig } from "@/data/site";
 export function VillageProfile() {
   const { villageInfo, assets, mapPins, googleMapsUrl } = siteConfig;
   const trimmedMapsUrl = googleMapsUrl?.trim() ?? "";
+  const hasInteractivePins = mapPins.length > 0;
 
   return (
     <section
@@ -148,12 +149,14 @@ export function VillageProfile() {
                     Peta Wilayah Desa
                   </h3>
                   <p className="text-xs text-paper-surface/75">
-                    Peta interaktif wilayah desa
+                    {hasInteractivePins
+                      ? "Peta interaktif wilayah desa"
+                      : `Gambaran wilayah & batas ${siteConfig.village}`}
                   </p>
                 </div>
               </div>
               <StickerBadge variant="dark" className="text-[11px]">
-                Interaktif
+                {hasInteractivePins ? "Interaktif" : "Peta Desa"}
               </StickerBadge>
             </div>
 

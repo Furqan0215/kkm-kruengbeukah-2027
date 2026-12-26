@@ -47,7 +47,7 @@ export const siteConfig: SiteConfig = {
   assets: {
     logoUrl:"/images/brand/logo-kkm.png",
     heroBackgroundUrl: "/images/brand/perbukitan.jpg",
-    villageMapUrl: "", // Contoh setelah upload: "/images/brand/peta-krueng-beukah.png"
+    villageMapUrl: "/images/desa/peta-desa.jpeg",
   },
 
   villageInfo: {
@@ -59,7 +59,7 @@ export const siteConfig: SiteConfig = {
       // "Kegiatan keagamaan & pendidikan meunasah",
     ],
     mapNote:
-      "Penanda titik lokasi strategis desa akan ditampilkan di sini segera setelah peta wilayah tersedia.",
+      "Gunakan tombol Google Maps di bawah untuk melihat rute dan navigasi langsung menuju lokasi desa.",
   },
 
   mapPins: [

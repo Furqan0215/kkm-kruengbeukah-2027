@@ -66,6 +66,8 @@ export interface SiteConfig {
   instagramUrl: string;
   /** Tautan Google Maps biasa opsional (tanpa SDK berbayar). Kosongkan "" jika belum tersedia. */
   googleMapsUrl?: string;
+  /** URL embed iframe Google Maps opsional (tanpa API key berbayar). Kosongkan "" jika belum tersedia. */
+  googleMapsEmbedUrl?: string;
   schedule: KkmSchedule;
   dpl: DplProfile;
   assets: SiteAssets;

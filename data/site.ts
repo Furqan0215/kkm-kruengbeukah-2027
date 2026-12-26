@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
   instagramHandle: "@kkm_kruengbeukah27",
   instagramUrl: "https://www.instagram.com/kkm_kruengbeukah27/",
   // Contoh setelah koordinat resmi tersedia: "https://maps.app.goo.gl/..."
-  googleMapsUrl: "",
+  googleMapsUrl: "https://maps.app.goo.gl/3DotdKe8BTR7U9b19",
 
   schedule: {
     briefingDate: "2026-12-31", // Perbekalan KKM — 31 Desember 2026

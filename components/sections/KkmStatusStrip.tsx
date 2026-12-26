@@ -20,8 +20,35 @@ export interface KkmStatusStripProps {
 interface ComputedKkmStatus {
   badge: string;
   badgeVariant: StickerBadgeVariant;
+  dateMeta: string;
   headline: string;
   detail: string;
+}
+
+const ID_MONTHS_SHORT = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "Mei",
+  "Jun",
+  "Jul",
+  "Agu",
+  "Sep",
+  "Okt",
+  "Nov",
+  "Des",
+];
+
+function formatDateShortId(dateString: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString.trim());
+  if (!match) return dateString;
+  const year = match[1];
+  const monthIndex = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const monthName = ID_MONTHS_SHORT[monthIndex];
+  if (!monthName || Number.isNaN(day)) return dateString;
+  return `${day} ${monthName} ${year}`;
 }
 
 function getJakartaTodayIso(): string {
@@ -65,6 +92,9 @@ function computeKkmStatus(
     return null;
   }
 
+  const briefingShort = formatDateShortId(schedule.briefingDate);
+  const startShort = formatDateShortId(schedule.startDate);
+  const endShort = formatDateShortId(schedule.endDate);
   const startLabel = formatDateId(schedule.startDate);
   const endLabel = formatDateId(schedule.endDate);
 
@@ -73,6 +103,7 @@ function computeKkmStatus(
     return {
       badge: "Menuju Perbekalan",
       badgeVariant: "amber",
+      dateMeta: `${briefingShort} • WIB`,
       headline: `H-${diff} Menuju Perbekalan KKM`,
       detail: `Mulai pengabdian ${startLabel} (${schedule.totalDays} hari)`,
     };
@@ -82,6 +113,7 @@ function computeKkmStatus(
     return {
       badge: "Hari Ini",
       badgeVariant: "amber",
+      dateMeta: `${briefingShort} • WIB`,
       headline: "Hari Perbekalan KKM",
       detail: `Penerjunan dimulai ${startLabel}`,
     };
@@ -92,6 +124,7 @@ function computeKkmStatus(
     return {
       badge: "Menuju Penerjunan",
       badgeVariant: "amber",
+      dateMeta: `${startShort} • WIB`,
       headline: `H-${diff} Menuju Penerjunan KKM`,
       detail: `Mulai ${startLabel} • ${schedule.totalDays} hari pengabdian`,
     };
@@ -102,6 +135,7 @@ function computeKkmStatus(
     return {
       badge: "Berlangsung",
       badgeVariant: "lime",
+      dateMeta: `s.d. ${endShort}`,
       headline: `KKM Berjalan — Hari ke-${currentDay} dari ${schedule.totalDays}`,
       detail: `${startLabel} – ${endLabel} (WIB)`,
     };
@@ -110,6 +144,7 @@ function computeKkmStatus(
   return {
     badge: "Selesai",
     badgeVariant: "paper",
+    dateMeta: `${startShort} – ${endShort}`,
     headline: `Pengabdian Selesai — Arsip ${cohort}`,
     detail: `Periode ${startLabel} – ${endLabel}`,
   };
@@ -168,6 +203,7 @@ export function KkmStatusStrip({
       : []),
   ];
 
+  const fallbackDateMeta = `${formatDateShortId(schedule.briefingDate)} • WIB`;
   const fallbackDetail = `Perbekalan ${formatDateId(schedule.briefingDate)} • Mulai ${formatDateId(schedule.startDate)}`;
 
   return (
@@ -189,8 +225,8 @@ export function KkmStatusStrip({
               >
                 {status?.badge ?? `Jadwal ${cohort}`}
               </StickerBadge>
-              <span className="text-[11px] font-semibold tracking-wider text-paper-surface/65 uppercase">
-                WIB
+              <span className="text-[11px] font-semibold tracking-wider text-paper-surface/75 uppercase">
+                {status?.dateMeta ?? fallbackDateMeta}
               </span>
             </div>
             <p className="mt-1 font-display text-lg leading-tight tracking-wide text-paper-surface uppercase tabular-nums sm:text-xl">

@@ -48,6 +48,9 @@ export function ProkerFilterBoard({
     return matchCategory && matchStatus;
   });
 
+  const visibleStatuses =
+    selectedStatus === "Semua" ? statuses : [selectedStatus];
+
   const hasActiveFilter =
     selectedCategory !== "Semua" || selectedStatus !== "Semua";
 
@@ -85,51 +88,57 @@ export function ProkerFilterBoard({
           })}
         </div>
 
-        <div
-          role="group"
-          aria-label="Filter program kerja berdasarkan status"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <span className="text-[11px] font-bold tracking-wider text-paper-surface/75 uppercase">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center lg:justify-end">
+          <span className="shrink-0 text-[11px] font-bold tracking-wider text-paper-surface/75 uppercase">
             Status:
           </span>
-          {statusOptions.map((status) => {
-            const isActive = selectedStatus === status;
-            const activeClass =
-              status === "Berjalan"
-                ? "border-white bg-amber-flame text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
-                : status === "Perencanaan"
-                  ? "border-emerald-dark bg-paper-surface text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
-                  : "border-white bg-lime-accent text-emerald-dark shadow-[2px_2px_0_0_#081c18]";
+          <div
+            role="group"
+            aria-label="Filter program kerja berdasarkan status"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {statusOptions.map((status) => {
+              const isActive = selectedStatus === status;
+              const activeClass =
+                status === "Berjalan"
+                  ? "border-white bg-amber-flame text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
+                  : status === "Perencanaan"
+                    ? "border-emerald-dark bg-paper-surface text-emerald-dark shadow-[2px_2px_0_0_#081c18]"
+                    : "border-white bg-lime-accent text-emerald-dark shadow-[2px_2px_0_0_#081c18]";
 
-            return (
-              <button
-                key={status}
-                type="button"
-                onClick={() =>
-                  setSelectedStatus((prev) =>
-                    status !== "Semua" && prev === status ? "Semua" : status
-                  )
-                }
-                aria-pressed={isActive}
-                className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border-2 px-3 py-1 text-[11px] font-extrabold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-lime-accent ${
-                  isActive
-                    ? activeClass
-                    : "border-white/25 bg-emerald-dark/70 text-paper-surface/85 hover:border-lime-accent hover:text-lime-accent"
-                }`}
-              >
-                {status === "Semua" ? "Semua Status" : status}
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() =>
+                    setSelectedStatus((prev) =>
+                      status !== "Semua" && prev === status ? "Semua" : status
+                    )
+                  }
+                  aria-pressed={isActive}
+                  className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border-2 px-3 py-1 text-[11px] font-extrabold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-lime-accent ${
+                    isActive
+                      ? activeClass
+                      : "border-white/25 bg-emerald-dark/70 text-paper-surface/85 hover:border-lime-accent hover:text-lime-accent"
+                  }`}
+                >
+                  {status === "Semua" ? "Semua Status" : status}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Daftar Field Notes / Kanban atau Empty-State */}
       {items.length === 0 ? (
         <div className="mt-8 space-y-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {statuses.map((status) => (
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              visibleStatuses.length > 1 ? "md:grid-cols-3" : ""
+            }`}
+          >
+            {visibleStatuses.map((status) => (
               <div
                 key={status}
                 className="blueprint-dashed rounded-2xl bg-emerald-dark/50 p-4"

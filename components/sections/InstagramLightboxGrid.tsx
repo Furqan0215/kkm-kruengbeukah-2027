@@ -318,8 +318,8 @@ export function InstagramLightboxGrid({
             className="sticker-card relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden"
           >
             {/* Header tetap terlihat di atas agar tombol tutup X tidak hilang saat scroll di HP */}
-            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-emerald-deep/15 p-4 pb-3.5 sm:px-6 sm:pt-5 sm:pb-4">
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex shrink-0 items-start justify-between gap-2.5 border-b border-emerald-deep/15 p-3 pb-2.5 sm:gap-3 sm:px-6 sm:pt-4 sm:pb-3.5">
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 sm:gap-2">
                 <StickerBadge variant="lime" className="tabular-nums">
                   {activeIndex + 1} / {total}
                 </StickerBadge>
@@ -344,18 +344,18 @@ export function InstagramLightboxGrid({
             </div>
 
             {/* Area konten scrollable */}
-            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
-              <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-12">
+            <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-5">
+              <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-12 sm:gap-5">
                 <div className="sm:col-span-6">
-                  <div className="overflow-hidden rounded-xl border-2 border-emerald-deep/20 bg-emerald-dark/95">
+                  <div className="mx-auto w-full max-w-[min(100%,36dvh)] overflow-hidden rounded-xl border-2 border-emerald-deep/20 bg-emerald-dark/95 sm:max-w-[min(100%,41dvh)]">
                     <AssetSlot
                       src={activePost.imageUrl}
                       alt={activePost.title}
                       label={activePost.title}
                       objectFit="contain"
                       placeholderTone="paper"
-                      sizes="(max-width: 640px) 88vw, 320px"
-                      className="aspect-[3/4] max-h-[56dvh] w-full sm:max-h-[65dvh]"
+                      sizes="(max-width: 640px) 84vw, 320px"
+                      className="aspect-[3/4] w-full"
                     />
                   </div>
                 </div>
@@ -363,16 +363,16 @@ export function InstagramLightboxGrid({
                 <div className="flex flex-col justify-start sm:col-span-6">
                   <h3
                     id={titleId}
-                    className="font-display text-2xl tracking-wide text-emerald-deep uppercase"
+                    className="font-display text-xl tracking-wide text-emerald-deep uppercase sm:text-2xl"
                   >
                     {activePost.title}
                   </h3>
 
-                  <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-emerald-deep/90">
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-emerald-deep/90 sm:mt-2.5">
                     {activePost.caption}
                   </p>
 
-                  <div className="mt-5 space-y-2.5 border-t border-emerald-deep/15 pt-4">
+                  <div className="mt-3.5 space-y-2 border-t border-emerald-deep/15 pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-4">
                     {hasMultiple && (
                       <div className="grid grid-cols-2 gap-2">
                         <button

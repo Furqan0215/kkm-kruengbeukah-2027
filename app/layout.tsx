@@ -52,6 +52,7 @@ function resolveMetadataBase(): URL | undefined {
 }
 
 const metadataBase = resolveMetadataBase();
+const resolvedSiteUrl = resolveSiteUrl();
 const logoUrl = siteConfig.assets.logoUrl.trim();
 const defaultOgImage = siteConfig.assets.heroBackgroundUrl.trim() || logoUrl;
 const siteTitle = `${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`;
@@ -120,12 +121,58 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: `${siteConfig.programName} ${siteConfig.year}`,
+    alternateName: siteConfig.shortTitle,
+    description: siteConfig.description,
+    ...(resolvedSiteUrl ? { url: resolvedSiteUrl } : {}),
+    ...(logoUrl
+      ? {
+          logo: resolvedSiteUrl
+            ? `${resolvedSiteUrl}${logoUrl.startsWith("/") ? logoUrl : `/${logoUrl}`}`
+            : logoUrl,
+        }
+      : {}),
+    sameAs: [siteConfig.instagramUrl],
+    parentOrganization: {
+      "@type": "CollegeOrUniversity",
+      name: siteConfig.university,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.district,
+      addressRegion: `${siteConfig.regency}, ${siteConfig.province}`,
+      addressCountry: "ID",
+    },
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: `${siteConfig.programName} ${siteConfig.year}`,
+    alternateName: siteConfig.shortTitle,
+    description: siteConfig.description,
+    inLanguage: "id-ID",
+    ...(resolvedSiteUrl ? { url: resolvedSiteUrl } : {}),
+  };
+
+  const jsonLdString = JSON.stringify([
+    organizationJsonLd,
+    websiteJsonLd,
+  ]).replace(/</g, "\\u003c");
+
   return (
     <html
       lang="id"
       className={`${anton.variable} ${plusJakartaSans.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-emerald-deep text-paper-surface font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString }}
+        />
         {children}
       </body>
     </html>

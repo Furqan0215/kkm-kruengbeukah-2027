@@ -3,8 +3,8 @@
 ## 1. Identitas & Konteks Proyek
 - **Nama Program**: KKM Desa Krueng Beukah — Universitas Almuslim (Umuslim) Angkatan XXX Tahun 2027
 - **Lokasi Pengabdian**: Desa Krueng Beukah, Kec. Peusangan Selatan, Kab. Bireuen, Provinsi Aceh
-- **Dosen Pembimbing Lapangan (DPL)**: Chalis As'ari, S.pd.I., M.pd
-- **Instagram Resmi**: `@kkm_kruengbeukah27` (`https://instagram.com/kkm_kruengbeukah27`)
+- **Dosen Pembimbing Lapangan (DPL)**: Chalis As'ari, S.Pd.I., M.Pd.
+- **Instagram Resmi**: `@kkm_kruengbeukah27` (`https://www.instagram.com/kkm_kruengbeukah27/`)
 - **Tujuan Produk**: Portal portofolio digital yang profesional, estetik, selaras dengan identitas Instagram kelompok, cepat diakses di jaringan seluler pedesaan, gratis permanen, dan mudah diperbarui oleh tim non-teknis (PDD).
 - **Audiens Utama**: Pihak kampus (LPPM/DPL Universitas Almuslim), perangkat dan warga Desa Krueng Beukah, serta pengunjung media sosial.
 

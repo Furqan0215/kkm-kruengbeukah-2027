@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { trapFocusOnTab } from "@/lib/focus-trap";
 import type { NavLinkItem } from "@/types/content";
 
 export interface NavbarMobileMenuProps {
@@ -19,6 +20,7 @@ export function NavbarMobileMenu({
   basePath = "",
 }: NavbarMobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -26,6 +28,11 @@ export function NavbarMobileMenu({
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        trapFocusOnTab(event, navRef.current);
+        return;
+      }
+
       if (event.key === "Escape") {
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -72,6 +79,8 @@ export function NavbarMobileMenu({
           />
 
           <nav
+            ref={navRef}
+            tabIndex={-1}
             id="menu-navigasi-mobile"
             aria-label="Navigasi mobile"
             className="fixed inset-x-4 top-[84px] z-50 rounded-2xl border-2 border-white bg-emerald-dark/98 p-4 shadow-[6px_6px_0_0_#081c18]"

@@ -15,6 +15,8 @@ import {
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { StickerBadge } from "@/components/ui/StickerBadge";
+import { trapFocusOnTab } from "@/lib/focus-trap";
+import { formatDateId } from "@/lib/format";
 import type { IgPostItem, IgPostType } from "@/types/content";
 
 export interface InstagramLightboxGridProps {
@@ -32,32 +34,6 @@ const postTypeLabel: Record<IgPostType, string> = {
   reel: "Reels",
 };
 
-const ID_MONTHS = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-];
-
-function formatDateId(dateString: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString.trim());
-  if (!match) return dateString;
-  const year = match[1];
-  const monthIndex = Number(match[2]) - 1;
-  const day = Number(match[3]);
-  const monthName = ID_MONTHS[monthIndex];
-  if (!monthName || Number.isNaN(day)) return dateString;
-  return `${day} ${monthName} ${year}`;
-}
-
 type GalleryViewMode = "puzzle" | "card";
 
 export function InstagramLightboxGrid({
@@ -69,6 +45,7 @@ export function InstagramLightboxGrid({
   const [viewMode, setViewMode] = useState<GalleryViewMode>(defaultViewMode);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const activeIndexRef = useRef<number | null>(null);
@@ -98,6 +75,11 @@ export function InstagramLightboxGrid({
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        trapFocusOnTab(event, dialogRef.current);
+        return;
+      }
+
       if (event.key === "Escape") {
         setActiveIndex(null);
         restoreFocus();
@@ -167,7 +149,7 @@ export function InstagramLightboxGrid({
                 src=""
                 alt={`Slot postingan Instagram ${slot}`}
                 label={`IG ${slot}`}
-                className="aspect-[4/5] w-full"
+                className="aspect-[3/4] w-full"
               />
             </div>
           ))}
@@ -264,7 +246,7 @@ export function InstagramLightboxGrid({
                 alt={post.title}
                 label={post.title}
                 sizes="(max-width: 640px) 31vw, (max-width: 1024px) 30vw, 350px"
-                className="aspect-[4/5] w-full"
+                className="aspect-[3/4] w-full"
                 imageClassName={
                   isPuzzle
                     ? ""
@@ -272,11 +254,15 @@ export function InstagramLightboxGrid({
                 }
               />
 
-              {/* Indikator tipe postingan (carousel / reel) */}
+              {/* Indikator tipe postingan (di Mode Puzzle hanya tampil saat hover/focus di desktop) */}
               {post.type === "carousel" && (
                 <span
                   aria-label="Carousel"
-                  className="pointer-events-none absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-emerald-dark/80 text-paper-surface sm:h-8 sm:w-8"
+                  className={`pointer-events-none absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-emerald-dark/80 text-paper-surface sm:h-8 sm:w-8 ${
+                    isPuzzle
+                      ? "opacity-0 transition-opacity sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                      : ""
+                  }`}
                 >
                   <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </span>
@@ -285,7 +271,11 @@ export function InstagramLightboxGrid({
               {post.type === "reel" && (
                 <span
                   aria-label="Reels"
-                  className="pointer-events-none absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-amber-flame text-emerald-dark sm:h-8 sm:w-8"
+                  className={`pointer-events-none absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-amber-flame text-emerald-dark sm:h-8 sm:w-8 ${
+                    isPuzzle
+                      ? "opacity-0 transition-opacity sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                      : ""
+                  }`}
                 >
                   <Play
                     className="h-3.5 w-3.5 fill-current sm:h-4 sm:w-4"
@@ -322,9 +312,14 @@ export function InstagramLightboxGrid({
             className="absolute inset-0 bg-emerald-dark/85 backdrop-blur-xs"
           />
 
-          <div className="sticker-card relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto p-4 sm:p-6">
-            <div className="flex items-start justify-between gap-3 pb-4">
-              <div className="flex flex-wrap items-center gap-2">
+          <div
+            ref={dialogRef}
+            tabIndex={-1}
+            className="sticker-card relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden"
+          >
+            {/* Header tetap terlihat di atas agar tombol tutup X tidak hilang saat scroll di HP */}
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-emerald-deep/15 p-4 pb-3.5 sm:px-6 sm:pt-5 sm:pb-4">
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 <StickerBadge variant="lime" className="tabular-nums">
                   {activeIndex + 1} / {total}
                 </StickerBadge>
@@ -348,75 +343,81 @@ export function InstagramLightboxGrid({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
-              <div className="sm:col-span-6">
-                <AssetSlot
-                  src={activePost.imageUrl}
-                  alt={activePost.title}
-                  label={activePost.title}
-                  placeholderTone="paper"
-                  sizes="(max-width: 640px) 88vw, 320px"
-                  className="aspect-[4/5] max-h-[55dvh] w-full rounded-xl border-2 border-emerald-deep/20"
-                />
-              </div>
+            {/* Area konten scrollable */}
+            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+              <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-12">
+                <div className="sm:col-span-6">
+                  <div className="overflow-hidden rounded-xl border-2 border-emerald-deep/20 bg-emerald-dark/95">
+                    <AssetSlot
+                      src={activePost.imageUrl}
+                      alt={activePost.title}
+                      label={activePost.title}
+                      objectFit="contain"
+                      placeholderTone="paper"
+                      sizes="(max-width: 640px) 88vw, 320px"
+                      className="aspect-[3/4] max-h-[56dvh] w-full sm:max-h-[65dvh]"
+                    />
+                  </div>
+                </div>
 
-              <div className="flex flex-col sm:col-span-6">
-                <h3
-                  id={titleId}
-                  className="font-display text-2xl tracking-wide text-emerald-deep uppercase"
-                >
-                  {activePost.title}
-                </h3>
-
-                <p className="mt-3 flex-1 whitespace-pre-line text-sm leading-relaxed text-emerald-deep/90">
-                  {activePost.caption}
-                </p>
-
-                <div className="mt-6 space-y-2.5 border-t border-emerald-deep/15 pt-4">
-                  {hasMultiple && (
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={showPrev}
-                        aria-label="Postingan sebelumnya"
-                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-emerald-deep bg-paper-surface px-3 py-2 text-xs font-extrabold tracking-wide text-emerald-deep shadow-[2px_2px_0_0_#081c18] transition-colors hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep"
-                      >
-                        <ChevronLeft
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>Sebelumnya</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={showNext}
-                        aria-label="Postingan berikutnya"
-                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-emerald-deep bg-paper-surface px-3 py-2 text-xs font-extrabold tracking-wide text-emerald-deep shadow-[2px_2px_0_0_#081c18] transition-colors hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep"
-                      >
-                        <span>Berikutnya</span>
-                        <ChevronRight
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                  )}
-
-                  <a
-                    href={activePost.permalink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-emerald-dark bg-lime-accent px-5 py-2.5 text-xs font-extrabold tracking-wide text-emerald-dark shadow-[3px_3px_0_0_#081c18] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-emerald-deep"
+                <div className="flex flex-col justify-start sm:col-span-6">
+                  <h3
+                    id={titleId}
+                    className="font-display text-2xl tracking-wide text-emerald-deep uppercase"
                   >
-                    <InstagramIcon className="h-4 w-4" />
-                    <span>Lihat di Instagram</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <p className="text-center text-xs text-emerald-deep/70">
-                    {hasMultiple
-                      ? "Gunakan panah ← / → atau tekan Esc untuk menutup"
-                      : "Tekan Esc atau klik area luar untuk menutup"}
+                    {activePost.title}
+                  </h3>
+
+                  <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-emerald-deep/90">
+                    {activePost.caption}
                   </p>
+
+                  <div className="mt-5 space-y-2.5 border-t border-emerald-deep/15 pt-4">
+                    {hasMultiple && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={showPrev}
+                          aria-label="Postingan sebelumnya"
+                          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-emerald-deep bg-paper-surface px-3 py-2 text-xs font-extrabold tracking-wide text-emerald-deep shadow-[2px_2px_0_0_#081c18] transition-colors hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep"
+                        >
+                          <ChevronLeft
+                            className="h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>Sebelumnya</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={showNext}
+                          aria-label="Postingan berikutnya"
+                          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-emerald-deep bg-paper-surface px-3 py-2 text-xs font-extrabold tracking-wide text-emerald-deep shadow-[2px_2px_0_0_#081c18] transition-colors hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep"
+                        >
+                          <span>Berikutnya</span>
+                          <ChevronRight
+                            className="h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+                    )}
+
+                    <a
+                      href={activePost.permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-emerald-dark bg-lime-accent px-5 py-2.5 text-xs font-extrabold tracking-wide text-emerald-dark shadow-[3px_3px_0_0_#081c18] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-emerald-deep"
+                    >
+                      <InstagramIcon className="h-4 w-4" />
+                      <span>Lihat di Instagram</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <p className="hidden text-center text-xs text-emerald-deep/70 sm:block">
+                      {hasMultiple
+                        ? "Gunakan panah ← / → atau tekan Esc untuk menutup"
+                        : "Tekan Esc atau klik area luar untuk menutup"}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

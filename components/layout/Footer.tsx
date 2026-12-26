@@ -3,6 +3,7 @@ import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { AssetSlot } from "@/components/ui/AssetSlot";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { ShareButton } from "@/components/ui/ShareButton";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { siteConfig } from "@/data/site";
 
@@ -119,6 +120,12 @@ export function Footer({ basePath = "" }: FooterProps) {
                 <InstagramIcon className="h-4 w-4" />
                 <span>{siteConfig.instagramHandle}</span>
               </a>
+              <ShareButton
+                title={`${siteConfig.programName} ${siteConfig.year} | ${siteConfig.universityShort} ${siteConfig.cohort}`}
+                text={siteConfig.description}
+                variant="outline"
+                className="mt-2.5 w-full"
+              />
             </div>
           </div>
         </div>

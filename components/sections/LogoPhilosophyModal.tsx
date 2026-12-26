@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { BookOpen, Sparkles, X } from "lucide-react";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { StickerBadge } from "@/components/ui/StickerBadge";
+import { trapFocusOnTab } from "@/lib/focus-trap";
 import type { LogoAccent, LogoPhilosophyConfig } from "@/types/content";
 
 export interface LogoPhilosophyModalProps {
@@ -39,6 +40,7 @@ export function LogoPhilosophyModal({
 }: LogoPhilosophyModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -49,6 +51,11 @@ export function LogoPhilosophyModal({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        trapFocusOnTab(event, dialogRef.current);
+        return;
+      }
+
       if (event.key === "Escape") {
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -99,7 +106,11 @@ export function LogoPhilosophyModal({
           />
 
           {/* Panel Modal */}
-          <div className="sticker-card relative z-10 max-h-[85dvh] w-full max-w-xl overflow-y-auto p-5 sm:p-7">
+          <div
+            ref={dialogRef}
+            tabIndex={-1}
+            className="sticker-card relative z-10 max-h-[85dvh] w-full max-w-xl overflow-y-auto p-5 sm:p-7"
+          >
             <div className="flex items-start justify-between gap-4 border-b border-emerald-deep/15 pb-4">
               <div className="min-w-0">
                 <StickerBadge variant="emerald" className="mb-2">

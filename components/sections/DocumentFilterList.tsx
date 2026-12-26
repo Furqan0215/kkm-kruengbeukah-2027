@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Calendar, Download, ExternalLink, FileText } from "lucide-react";
 import { StickerBadge } from "@/components/ui/StickerBadge";
+import { formatDateId } from "@/lib/format";
 import type { DocumentCategory, PublicDocument } from "@/types/content";
 
 export interface DocumentFilterListProps {
@@ -10,34 +11,17 @@ export interface DocumentFilterListProps {
   categories: readonly DocumentCategory[];
 }
 
-const ID_MONTHS = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-];
-
-function formatDateId(dateString: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString.trim());
-  if (!match) return dateString;
-  const year = match[1];
-  const monthIndex = Number(match[2]) - 1;
-  const day = Number(match[3]);
-  const monthName = ID_MONTHS[monthIndex];
-  if (!monthName || Number.isNaN(day)) return dateString;
-  return `${day} ${monthName} ${year}`;
-}
-
 function isExternalUrl(url: string): boolean {
   return /^https?:\/\//i.test(url.trim());
+}
+
+function isLocalPdfUrl(url: string): boolean {
+  const trimmed = url.trim();
+  return (
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    /\.pdf$/i.test(trimmed)
+  );
 }
 
 export function DocumentFilterList({
@@ -118,6 +102,7 @@ export function DocumentFilterList({
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredDocuments.map((doc) => {
             const external = isExternalUrl(doc.url);
+            const localPdf = isLocalPdfUrl(doc.url);
             return (
               <li key={doc.id} className="sticker-card flex flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -144,6 +129,7 @@ export function DocumentFilterList({
                   href={doc.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  download={localPdf ? true : undefined}
                   className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-emerald-dark bg-lime-accent px-4 py-2 text-xs font-extrabold tracking-wide text-emerald-dark uppercase shadow-[3px_3px_0_0_#081c18] transition-transform hover:-translate-y-0.5 hover:bg-lime-hover focus-visible:ring-2 focus-visible:ring-emerald-deep"
                 >
                   {external ? (

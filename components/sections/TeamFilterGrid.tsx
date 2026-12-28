@@ -15,32 +15,12 @@ const TEAM_PLACEHOLDER_SLOTS = Array.from({ length: 10 }, (_, index) =>
   String(index + 1).padStart(2, "0")
 );
 
-const DIVISION_STYLES: Record<
-  TeamDivision,
-  { strip: string; badge: string }
-> = {
-  BPH: {
-    strip: "bg-emerald-deep",
-    badge: "border-emerald-dark bg-emerald-deep text-lime-accent",
-  },
-  PDD: {
-    strip: "bg-lime-accent",
-    badge: "border-emerald-dark bg-lime-accent text-emerald-dark",
-  },
-  Logistik: {
-    strip: "bg-amber-flame",
-    badge: "border-emerald-dark bg-amber-flame text-emerald-dark",
-  },
-  Humas: {
-    strip: "bg-teal-700",
-    badge: "border-teal-900 bg-teal-700 text-paper-surface",
-  },
+const DIVISION_BADGE_STYLES: Record<TeamDivision, string> = {
+  BPH: "border-emerald-dark bg-emerald-deep text-lime-accent",
+  PDD: "border-emerald-dark bg-lime-accent text-emerald-dark",
+  Logistik: "border-emerald-dark bg-amber-flame text-emerald-dark",
+  Humas: "border-teal-900 bg-teal-700 text-paper-surface",
 };
-
-function formatMemberBadgeId(id: string): string {
-  const digits = /\d+/.exec(id)?.[0];
-  return digits ? `#${digits.padStart(2, "0")}` : id.toUpperCase();
-}
 
 function normalizeInstagramHandle(handle?: string): string | null {
   const clean = handle?.trim().replace(/^@+/, "");
@@ -184,91 +164,69 @@ export function TeamFilterGrid({ members, divisions }: TeamFilterGridProps) {
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-4">
           {filteredMembers.map((member) => {
             const igUsername = normalizeInstagramHandle(member.instagramHandle);
-            const divisionStyle = DIVISION_STYLES[member.division];
-            const badgeId = formatMemberBadgeId(member.id);
+            const badgeStyle = DIVISION_BADGE_STYLES[member.division];
 
             return (
               <li
                 key={member.id}
-                className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border-2 border-emerald-deep/20 bg-paper-surface text-emerald-dark shadow-[4px_4px_0_0_#081c18] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none sm:shadow-[5px_5px_0_0_#081c18]"
+                className="sticker-card relative flex h-full min-w-0 flex-col p-2.5 pt-3.5 sm:p-3.5 sm:pt-4"
               >
-                {/* Pita warna divisi di tepi atas ID card */}
-                <div
+                {/* Aksen lubang ID card / lanyard */}
+                <span
                   aria-hidden="true"
-                  className={`h-1.5 w-full shrink-0 ${divisionStyle.strip}`}
+                  className="mx-auto mb-2.5 h-1.5 w-9 rounded-full border border-emerald-deep/30 bg-emerald-dark/15 sm:mb-3 sm:h-2 sm:w-10"
                 />
 
-                <div className="flex min-w-0 flex-1 flex-col p-2.5 pt-2 sm:p-3.5 sm:pt-2.5">
-                  {/* Kepala ID card: label mikro + lubang lanyard + nomor ID */}
-                  <div className="mb-2 flex items-center justify-between gap-1 sm:mb-2.5">
-                    <span className="font-mono text-[9px] font-bold tracking-wider whitespace-nowrap text-emerald-deep/65 uppercase sm:text-[10px]">
-                      KKM &apos;27
-                    </span>
-                    <span
+                <AssetSlot
+                  src={member.photoUrl}
+                  alt={`Foto ${member.name}`}
+                  label="Foto Anggota"
+                  hint="Rasio 3:4"
+                  placeholderTone="paper"
+                  sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 220px"
+                  className="aspect-[3/4] w-full rounded-xl border-2 border-emerald-deep/15 bg-emerald-deep/5"
+                  imageClassName="object-top"
+                />
+
+                <div className="mt-3 flex min-w-0 flex-1 flex-col">
+                  <span
+                    className={`inline-flex items-center self-start rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase shadow-[2px_2px_0_0_#081c18] ${badgeStyle}`}
+                  >
+                    {member.division}
+                  </span>
+
+                  <h3 className="mt-2 font-display text-sm leading-snug tracking-wide text-emerald-deep uppercase sm:text-base">
+                    {member.name}
+                  </h3>
+
+                  <p className="mt-0.5 text-[11px] leading-snug font-bold text-emerald-deep/85 sm:text-xs">
+                    {member.role}
+                  </p>
+
+                  <p className="mt-auto flex items-start gap-1.5 pt-2.5 text-[11px] leading-snug font-medium text-emerald-deep/75 sm:text-xs">
+                    <GraduationCap
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-deep"
                       aria-hidden="true"
-                      className="h-1.5 w-7 shrink-0 rounded-full border border-emerald-deep/30 bg-emerald-dark/15 sm:h-2 sm:w-9"
                     />
-                    <span className="font-mono text-[9px] font-bold tracking-wider whitespace-nowrap text-emerald-deep/75 tabular-nums sm:text-[10px]">
-                      {badgeId}
+                    <span className="min-w-0 break-words">
+                      {member.studyProgram}
                     </span>
-                  </div>
+                  </p>
 
-                  {/* Bingkai foto 3:4 tegas */}
-                  <div className="overflow-hidden rounded-xl border-2 border-emerald-deep/20 bg-emerald-deep/5 ring-1 ring-emerald-dark/10">
-                    <AssetSlot
-                      src={member.photoUrl}
-                      alt={`Foto ${member.name}`}
-                      label="Foto Anggota"
-                      hint="Rasio 3:4"
-                      placeholderTone="paper"
-                      sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 220px"
-                      className="aspect-[3/4] w-full"
-                      imageClassName="object-top"
-                    />
-                  </div>
-
-                  <div className="mt-3 flex min-w-0 flex-1 flex-col">
-                    <span
-                      className={`inline-flex items-center self-start rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase ${divisionStyle.badge}`}
-                    >
-                      {member.division}
-                    </span>
-
-                    <h3 className="mt-2 font-display text-sm leading-snug tracking-wide text-emerald-deep uppercase sm:text-base">
-                      {member.name}
-                    </h3>
-
-                    <p className="mt-0.5 text-[11px] leading-snug font-bold text-emerald-deep/85 sm:text-xs">
-                      {member.role}
-                    </p>
-
-                    <div className="mt-auto pt-2.5">
-                      <p className="flex items-start gap-1.5 border-t border-dashed border-emerald-deep/20 pt-2.5 text-[11px] leading-snug font-medium text-emerald-deep/75 sm:text-xs">
-                        <GraduationCap
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-deep"
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0 break-words">
-                          {member.studyProgram}
-                        </span>
-                      </p>
+                  {igUsername && (
+                    <div className="pt-2.5">
+                      <a
+                        href={`https://instagram.com/${igUsername}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Instagram ${member.name} (@${igUsername})`}
+                        className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-emerald-deep/25 bg-emerald-deep/5 px-2.5 py-1.5 text-[11px] font-bold text-emerald-deep transition-colors hover:border-emerald-dark hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep sm:min-h-[40px] sm:text-xs"
+                      >
+                        <InstagramIcon className="h-3.5 w-3.5" />
+                        <span className="truncate">@{igUsername}</span>
+                      </a>
                     </div>
-
-                    {igUsername && (
-                      <div className="pt-2.5">
-                        <a
-                          href={`https://instagram.com/${igUsername}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Instagram ${member.name} (@${igUsername})`}
-                          className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-emerald-deep/25 bg-emerald-deep/5 px-2.5 py-1.5 text-[11px] font-bold text-emerald-deep transition-colors hover:border-emerald-dark hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep sm:min-h-[40px] sm:text-xs"
-                        >
-                          <InstagramIcon className="h-3.5 w-3.5" />
-                          <span className="truncate">@{igUsername}</span>
-                        </a>
-                      </div>
-                    )}
-                  </div>
+                  )}
                 </div>
               </li>
             );

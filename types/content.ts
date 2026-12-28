@@ -93,12 +93,7 @@ export interface LogoPhilosophyConfig {
   items: LogoPhilosophyItem[];
 }
 
-export type TeamDivision =
-  | "BPH"
-  | "Acara"
-  | "Humas & PDD"
-  | "Perlengkapan"
-  | "Konsumsi";
+export type TeamDivision = "BPH" | "PDD" | "Logistik" | "Humas";
 
 export interface TeamMember {
   id: string;

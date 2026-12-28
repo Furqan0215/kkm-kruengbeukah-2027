@@ -40,7 +40,7 @@ Website memakai arsitektur **Hybrid Single-Page Showcase** (`app/page.tsx`) + ru
 1. `Navbar` (`components/layout/Navbar.tsx`) — Sticky glassmorphism, identitas Umuslim Angkatan XXX, navigasi anchor, tombol CTA `@kkm_kruengbeukah27`.
 2. `HeroCollage` (`components/sections/HeroCollage.tsx`) — Komposisi kolase hero + tombol interaktif Filosofi Logo (modal/drawer).
 3. `VillageProfile` (`components/sections/VillageProfile.tsx`) — Kartu catatan sobekan kertas profil Desa Krueng Beukah + slot peta wilayah interaktif dengan titik pin/tooltip tanpa SDK Google Maps.
-4. `TeamGrid` (`components/sections/TeamGrid.tsx`) — Kartu khusus DPL + filter divisi (`Semua`, `BPH`, `Acara`, `Humas & PDD`, `Perlengkapan`, `Konsumsi`) + kartu ID Card anggota.
+4. `TeamGrid` (`components/sections/TeamGrid.tsx`) — Kartu khusus DPL + filter divisi (`Semua`, `BPH`, `PDD`, `Logistik`, `Humas`) + kartu ID Card anggota.
 5. `ProkerBoard` (`components/sections/ProkerBoard.tsx`) — Kartu program kerja dengan status (`Perencanaan`, `Berjalan`, `Selesai`), filter kategori, dan tautan detail.
 6. `InstagramCuratedGrid` (`components/sections/InstagramCuratedGrid.tsx`) — Grid 3×3 (rasio 4:5) dengan placeholder 9 slot otomatis jika kosong + modal lightbox.
 7. `DocumentArchive` (`components/sections/DocumentArchive.tsx`) — Filter kategori (`Proposal`, `Buku Saku`, `Rilis Pers`, `Laporan`) + empty-state informatif.

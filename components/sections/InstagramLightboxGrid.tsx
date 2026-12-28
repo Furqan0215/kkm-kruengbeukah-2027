@@ -174,10 +174,12 @@ export function InstagramLightboxGrid({
   return (
     <>
       {/* Toggle Mode Tampilan Puzzle / Kartu */}
-      <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-semibold tracking-wider text-paper-surface/75 uppercase">
-          Tampilan:{" "}
-          <span className="text-lime-accent">
+      <div className="mx-auto mt-8 flex max-w-3xl flex-nowrap items-center justify-between gap-2 sm:gap-4">
+        <p className="flex min-w-0 flex-col leading-tight sm:min-w-[14.5rem] sm:flex-row sm:items-baseline sm:gap-1.5">
+          <span className="text-[10px] font-bold tracking-widest text-paper-surface/70 uppercase sm:text-xs sm:tracking-wider">
+            Tampilan<span className="hidden sm:inline">:</span>
+          </span>
+          <span className="whitespace-nowrap text-xs font-extrabold tracking-wide text-lime-accent uppercase">
             {isPuzzle ? "Grid Puzzle 3×3" : "Kartu Stiker"}
           </span>
         </p>
@@ -185,16 +187,25 @@ export function InstagramLightboxGrid({
         <div
           role="group"
           aria-label="Mode tampilan galeri Instagram"
-          className="inline-flex items-center gap-1 rounded-full border-2 border-white/80 bg-emerald-deep/90 p-1 shadow-[3px_3px_0_0_#081c18]"
+          className="relative grid shrink-0 grid-cols-2 items-center rounded-full border-2 border-white/80 bg-emerald-deep/90 p-1 shadow-[3px_3px_0_0_#081c18]"
         >
+          {/* Indikator pil aktif bergeser mulus */}
+          <span
+            aria-hidden="true"
+            style={{
+              transform: isPuzzle ? "translateX(0%)" : "translateX(100%)",
+            }}
+            className="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-lime-accent transition-transform duration-200 ease-out motion-reduce:transition-none"
+          />
+
           <button
             type="button"
             onClick={() => setViewMode("puzzle")}
             aria-pressed={isPuzzle}
-            className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-lime-accent ${
+            className={`relative z-10 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-lime-accent sm:gap-1.5 sm:px-3.5 sm:text-xs ${
               isPuzzle
-                ? "bg-lime-accent text-emerald-dark"
-                : "text-paper-surface/85 hover:bg-white/10 hover:text-lime-accent"
+                ? "text-emerald-dark"
+                : "text-paper-surface/85 hover:text-lime-accent"
             }`}
           >
             <Grid3x3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -204,10 +215,10 @@ export function InstagramLightboxGrid({
             type="button"
             onClick={() => setViewMode("card")}
             aria-pressed={!isPuzzle}
-            className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-lime-accent ${
+            className={`relative z-10 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-lime-accent sm:gap-1.5 sm:px-3.5 sm:text-xs ${
               !isPuzzle
-                ? "bg-lime-accent text-emerald-dark"
-                : "text-paper-surface/85 hover:bg-white/10 hover:text-lime-accent"
+                ? "text-emerald-dark"
+                : "text-paper-surface/85 hover:text-lime-accent"
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

@@ -35,7 +35,8 @@ Sebelum mengunggah foto, sebaiknya kompres dulu (misalnya lewat [squoosh.app](ht
 | **Logo KKM** | `public/images/brand/` | Bebas / `1:1` (latar transparan) | < 300 KB | `.png` / `.webp` |
 | **Latar Hero (Perbukitan)** | `public/images/brand/` | Lanskap `16:9` (lebar ≥ 1280px) | < 400 KB | `.jpg` / `.webp` |
 | **Peta Wilayah Desa** | `public/images/brand/` | Kotak `1:1` atau `4:3` | < 400 KB | `.png` / `.webp` |
-| **Foto DPL & Anggota** | `public/images/team/` | Kotak **`1:1`** (wajah di tengah) | < 250 KB | `.jpg` / `.webp` |
+| **Foto DPL** | `public/images/team/` | Kotak **`1:1`** (wajah di tengah) | < 250 KB | `.jpg` / `.webp` |
+| **Foto Anggota** | `public/images/team/` | Potret **`3:4`** (kepala/wajah di bagian atas) | < 300 KB | `.jpg` / `.jpeg` / `.webp` |
 | **Sampul Program Kerja** | `public/images/proker/` | Lanskap **`16:9`** (atau `4:3`) | < 350 KB | `.jpg` / `.webp` |
 | **Feed Instagram (Grid 3×3)** | `public/images/ig/` | Potret **`4:5`** (1080×1350px) | < 350 KB | `.jpg` / `.webp` |
 | **Dokumen Publik** | `public/docs/` *(atau Google Drive)* | — | < 10 MB *(jika lokal)* | `.pdf` |
@@ -168,8 +169,8 @@ export const curatedIgPosts: IgPostItem[] = [
 
 ### 4. `data/team.ts` — Daftar Anggota Kelompok (10 Anggota) & Divisi
 - Formasi kelompok berjumlah **10 anggota** (di desktop ditampilkan rapi **2 baris × 5 kolom**).
-- Daftar filter divisi disimpan di `teamDivisions` (`"BPH"`, `"Acara"`, `"Humas & PDD"`, `"Perlengkapan"`, `"Konsumsi"`). **Jangan diubah** kecuali disetujui developer agar tombol filter tetap sinkron.
-- Unggah foto ke **`public/images/team/`** (boleh `photoUrl: ""` jika foto belum siap).
+- Daftar filter divisi disimpan di `teamDivisions` (`"BPH"`, `"PDD"`, `"Logistik"`, `"Humas"`). **Jangan diubah** kecuali disetujui developer agar tombol filter tetap sinkron.
+- Unggah foto potret rasio **`3:4`** ke **`public/images/team/`** (boleh `photoUrl: ""` jika foto belum siap).
 - Pastikan `id` unik untuk setiap anggota (`"m-01"` s.d. `"m-10"`).
 - Field opsional **`instagramHandle`**: isi handle Instagram pribadi anggota (boleh `"@username"` maupun `"username"`); website otomatis menampilkannya sebagai tombol tautan menuju profil Instagram tanpa dobel `@`.
 
@@ -178,27 +179,26 @@ import type { TeamDivision, TeamMember } from "@/types/content";
 
 export const teamDivisions: readonly TeamDivision[] = [
   "BPH",
-  "Acara",
-  "Humas & PDD",
-  "Perlengkapan",
-  "Konsumsi",
+  "PDD",
+  "Logistik",
+  "Humas",
 ] as const;
 
 export const teamMembers: TeamMember[] = [
   {
     id: "m-01",
     name: "Nama Lengkap Ketua",
-    role: "Ketua Kelompok",
+    role: "Ketua",
     division: "BPH",
     studyProgram: "Nama Program Studi",
-    photoUrl: "/images/team/ketua.jpg",
+    photoUrl: "/images/team/ketua.jpeg",
     instagramHandle: "@username_ketua",
   },
   {
     id: "m-02",
     name: "Nama Lengkap Anggota PDD",
-    role: "Koordinator Humas & PDD",
-    division: "Humas & PDD",
+    role: "Anggota Divisi PDD",
+    division: "PDD",
     studyProgram: "Nama Program Studi",
     photoUrl: "",
     instagramHandle: "username_pdd",

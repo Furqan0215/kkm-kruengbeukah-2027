@@ -29,6 +29,7 @@ export const teamMembers: TeamMember[] = [
     division: "BPH",
     studyProgram: "S1 Informatika",
     photoUrl: "/images/team/furqan.jpeg",
+    instagramHandle: "@furq.n_",
   },
   {
     id: "m-02",
@@ -37,6 +38,7 @@ export const teamMembers: TeamMember[] = [
     division: "BPH",
     studyProgram: "S1 Informatika Medis",
     photoUrl: "/images/team/putri-faziratul-jannati.jpeg",
+    instagramHandle: "@pputrifzn",
   },
   {
     id: "m-03",
@@ -45,6 +47,7 @@ export const teamMembers: TeamMember[] = [
     division: "BPH",
     studyProgram: "S1 Informatika",
     photoUrl: "/images/team/nurfaizah.jpeg",
+    instagramHandle: "@nrfaiza8_",
   },
   {
     id: "m-04",
@@ -53,6 +56,7 @@ export const teamMembers: TeamMember[] = [
     division: "BPH",
     studyProgram: "S1 Pendidikan Guru Sekolah Dasar (PGSD)",
     photoUrl: "/images/team/cut-mulina.jpeg",
+    instagramHandle: "@icuttt._10",
   },
   {
     id: "m-05",
@@ -61,6 +65,7 @@ export const teamMembers: TeamMember[] = [
     division: "PDD",
     studyProgram: "S1 Pendidikan Guru Sekolah Dasar (PGSD)",
     photoUrl: "/images/team/haikal-al-munzammil.jpeg",
+    instagramHandle: "@haikalalmunzammil",
   },
   {
     id: "m-06",
@@ -69,6 +74,7 @@ export const teamMembers: TeamMember[] = [
     division: "PDD",
     studyProgram: "S1 Teknik Sipil",
     photoUrl: "/images/team/salshabila.jpeg",
+    instagramHandle: "@slshabl",
   },
   {
     id: "m-07",
@@ -77,6 +83,7 @@ export const teamMembers: TeamMember[] = [
     division: "PDD",
     studyProgram: "S1 Administrasi Publik",
     photoUrl: "/images/team/alfiatul-rahmi.jpeg",
+    instagramHandle: "@via.8639",
   },
   {
     id: "m-08",
@@ -85,6 +92,7 @@ export const teamMembers: TeamMember[] = [
     division: "Logistik",
     studyProgram: "S1 Pendidikan Guru Sekolah Dasar (PGSD)",
     photoUrl: "/images/team/misbahul-jannah.jpeg",
+    instagramHandle: "@misbahuljannah06",
   },
   {
     id: "m-09",
@@ -93,6 +101,7 @@ export const teamMembers: TeamMember[] = [
     division: "Logistik",
     studyProgram: "S1 Pendidikan Guru Sekolah Dasar (PGSD)",
     photoUrl: "/images/team/husnul-khatimah.jpeg",
+    instagramHandle: "@husnl_0520",
   },
   {
     id: "m-10",
@@ -101,5 +110,6 @@ export const teamMembers: TeamMember[] = [
     division: "Humas",
     studyProgram: "S1 Ekonomi Pembangunan",
     photoUrl: "/images/team/yuza-amanda.jpeg",
+    instagramHandle: "@yuzaamandaa",
   },
 ];

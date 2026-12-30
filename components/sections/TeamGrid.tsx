@@ -47,18 +47,18 @@ export function TeamGrid() {
         </div>
 
         {/* Kartu Khusus Dosen Pembimbing Lapangan (DPL) */}
-        <article className="mt-10 flex flex-col items-start gap-5 rounded-2xl border-[3px] border-amber-flame bg-emerald-deep p-5 shadow-[6px_6px_0_0_#f59e0b] sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+        <article className="mt-10 flex flex-col items-center gap-5 rounded-2xl border-[3px] border-amber-flame bg-emerald-deep p-5 text-center shadow-[6px_6px_0_0_#f59e0b] sm:flex-row sm:items-center sm:gap-6 sm:p-6 sm:text-left">
           <AssetSlot
             src={siteConfig.dpl.photoUrl}
             alt={`Foto ${siteConfig.dpl.name}`}
             label="Foto DPL"
             hint="Rasio 3:4"
-            sizes="(max-width: 640px) 128px, 144px"
-            className="aspect-[3/4] w-32 shrink-0 rounded-2xl border-2 border-white sm:w-36"
+            sizes="(max-width: 640px) 160px, 144px"
+            className="aspect-[3/4] w-40 shrink-0 rounded-2xl border-2 border-white sm:w-36"
             imageClassName="object-top"
           />
 
-          <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 flex-col items-center sm:items-start">
             <StickerBadge variant="amber">Pembimbing Lapangan</StickerBadge>
             <h3 className="mt-3 text-paper-surface">
               <span className="font-display text-2xl tracking-wide uppercase sm:text-3xl">
@@ -73,7 +73,7 @@ export function TeamGrid() {
             <p className="mt-1 text-sm font-semibold text-amber-flame sm:text-base">
               {siteConfig.dpl.role}
             </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-paper-surface/85 sm:text-sm">
+            <p className="mt-2 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-paper-surface/85 sm:justify-start sm:text-sm">
               <GraduationCap
                 className="h-4 w-4 shrink-0 text-lime-accent"
                 aria-hidden="true"

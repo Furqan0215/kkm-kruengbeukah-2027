@@ -12,7 +12,7 @@ Website ini dirancang selaras dengan identitas visual Instagram kelompok (*Emera
 | :--- | :--- |
 | **Program** | KKM Desa Krueng Beukah — Universitas Almuslim (Angkatan XXX, 2027) |
 | **Lokasi Pengabdian** | Desa Krueng Beukah, Kec. Peusangan Selatan, Kab. Bireuen, Aceh |
-| **DPL** | Chalis As'ari, S.Pd.I., M.Pd. |
+| **DPL** | Chalil As'ari, S.Pd.I., M.Pd. |
 | **Instagram Resmi** | [`@kkm_kruengbeukah27`](https://instagram.com/kkm_kruengbeukah27) |
 | **Tech Stack** | Next.js 16 (App Router, Cache Components & Partial Prefetching), React 19, TypeScript, Tailwind CSS v4, `lucide-react` |
 | **Hosting & CI/CD** | Vercel Hobby Plan (Gratis) terhubung ke GitHub |

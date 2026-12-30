@@ -222,8 +222,8 @@ export function TeamFilterGrid({ members, divisions }: TeamFilterGridProps) {
                         aria-label={`Instagram ${member.name} (@${igUsername})`}
                         className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-emerald-deep/25 bg-emerald-deep/5 px-2.5 py-1.5 text-[11px] font-bold text-emerald-deep transition-colors hover:border-emerald-dark hover:bg-lime-accent hover:text-emerald-dark focus-visible:ring-2 focus-visible:ring-emerald-deep sm:min-h-[40px] sm:text-xs"
                       >
-                        <InstagramIcon className="h-3.5 w-3.5" />
-                        <span className="truncate">@{igUsername}</span>
+                        <InstagramIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span className="min-w-0 truncate">@{igUsername}</span>
                       </a>
                     </div>
                   )}

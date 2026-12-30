@@ -52,9 +52,10 @@ export function TeamGrid() {
             src={siteConfig.dpl.photoUrl}
             alt={`Foto ${siteConfig.dpl.name}`}
             label="Foto DPL"
-            hint="Rasio 1:1"
+            hint="Rasio 3:4"
             sizes="(max-width: 640px) 128px, 144px"
-            className="h-32 w-32 shrink-0 rounded-2xl border-2 border-white sm:h-36 sm:w-36"
+            className="aspect-[3/4] w-32 shrink-0 rounded-2xl border-2 border-white sm:w-36"
+            imageClassName="object-top"
           />
 
           <div className="min-w-0 flex-1">

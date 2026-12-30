@@ -42,9 +42,9 @@ export const siteConfig: SiteConfig = {
   },
 
   dpl: {
-    name: "Chalis As'ari, S.Pd.I., M.Pd.",
+    name: "Chalil As'ari, S.Pd.I., M.Pd.",
     role: "Dosen Pembimbing Lapangan (DPL)",
-    photoUrl: "", // Contoh setelah upload: "/images/team/dpl.jpg"
+    photoUrl: "/images/team/dpl.jpeg",
   },
 
   assets: {

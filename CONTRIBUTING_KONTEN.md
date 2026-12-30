@@ -74,7 +74,7 @@ Unggah aset terlebih dahulu ke `public/images/brand/` (dan foto DPL ke `public/i
 
 ```ts
   dpl: {
-    name: "Chalis As'ari, S.Pd.I., M.Pd.",
+    name: "Chalil As'ari, S.Pd.I., M.Pd.",
     role: "Dosen Pembimbing Lapangan (DPL)",
     photoUrl: "/images/team/dpl.jpg",
   },
